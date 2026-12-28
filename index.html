@@ -1,0 +1,3528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ITC過去問道場" />
+  <meta name="theme-color" content="#1e40af" />
+  <title>ITコーディネータ試験 過去問道場（PGL Ver.4.0準拠）</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --surface-muted: #e2e8f0;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --success-border: #6ee7b7;
+      --error: #dc2626;
+      --error-soft: #fef2f2;
+      --error-border: #fca5a5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-sub: #162032;
+      --surface-muted: #334155;
+      --border: #334155;
+      --border-soft: #263348;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --success-border: rgba(52, 211, 153, 0.4);
+      --error: #f87171;
+      --error-soft: rgba(239, 68, 68, 0.16);
+      --error-border: rgba(248, 113, 113, 0.4);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-border: rgba(251, 191, 36, 0.4);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100%;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 54px;
+      padding: 6px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover { background: var(--surface-sub); }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { background: var(--surface-muted); }
+
+    /* Main Layout */
+    main {
+      padding: 14px 0 calc(84px + var(--safe-bottom));
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Filter Bar (案A Classic Dojo) */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .filter-panel {
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .filter-summary-bar {
+      width: 100%;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-sub);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .filter-summary-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .filter-body {
+      padding: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: none;
+    }
+
+    .filter-body.open { display: block; }
+
+    .filter-section {
+      margin-bottom: 12px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 7px;
+    }
+
+    .check-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .check-chip input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Dojo 2-column Grid */
+    .dojo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-success { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-error { background: var(--error-soft); color: var(--error); border: 1px solid var(--error-border); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-neutral { background: var(--surface-sub); color: var(--text-sub); border: 1px solid var(--border); }
+
+    /* Quiz Card */
+    .quiz-card {
+      padding: 18px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .quiz-meta-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quiz-theme {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .flag-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .q-box {
+      padding: 15px 16px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .q-subitems {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .q-subitems div {
+      padding: 2px 0;
+    }
+
+    /* Choices */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-height: 54px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background 0.14s, border-color 0.14s, transform 0.08s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .choice-num {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .choice-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .choice-btn.selected-exam {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .choice-btn.selected-exam .choice-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .choice-btn.is-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .choice-btn.is-correct .choice-num {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .choice-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .choice-btn.is-wrong .choice-num {
+      background: var(--error);
+      color: #ffffff;
+    }
+
+    .choice-btn.struck {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
+
+    .strike-btn {
+      width: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .strike-btn.active {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1.5px solid var(--border);
+      display: none;
+    }
+
+    .exp-box.show { display: block; }
+
+    .exp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .verdict {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .verdict.ok { color: var(--success); }
+    .verdict.ng { color: var(--error); }
+
+    .exp-main {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .exp-choices {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .exp-choice-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+
+    .exp-choice-item.is-ans {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+
+    /* Action Row */
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s, opacity 0.14s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--surface-sub); }
+
+    .btn-danger {
+      background: var(--error-soft);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-card {
+      padding: 14px;
+    }
+
+    .side-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .score-big {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .score-num {
+      font-size: 26px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .hist-cell {
+      padding: 6px 2px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-sub);
+      color: var(--text-sub);
+    }
+
+    .hist-cell.current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .hist-cell.ok {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .hist-cell.ng {
+      background: var(--error-soft);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .hist-cell.current.ok, .hist-cell.current.ng {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .cat-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cat-bar-row {
+      font-size: 12.5px;
+    }
+
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    /* Mobile Score Strip */
+    .mobile-strip {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Mobile Bottom Sticky Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-bottom-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mob-nav-btn {
+      padding: 6px 4px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mob-nav-btn .ico { font-size: 17px; line-height: 1.1; }
+    .mob-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Stats & Exam Views */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      padding: 14px;
+    }
+
+    .stat-tile-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-tile-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 4px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .exam-banner {
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timer-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+    }
+
+    .exam-q-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .exam-q-pill {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .exam-q-pill.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .exam-q-pill.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .dojo-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        order: 2;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-tabs { display: none; }
+      .mobile-bottom-nav { display: block; }
+      .mobile-strip { display: flex; }
+      .quiz-card { padding: 14px; }
+      .q-box { padding: 12px 13px; }
+      .q-text { font-size: 15px; }
+      .choice-btn { padding: 11px 11px; min-height: 52px; }
+      .choice-text { font-size: 14px; }
+      .check-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">道</div>
+        <div>
+          <div class="brand-title">ITコーディネータ過去問道場</div>
+          <div class="brand-sub">PGL Ver.4.0 完全準拠・全60問</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="メインナビゲーション">
+        <button class="nav-tab active" data-tab="dojo">分野別演習</button>
+        <button class="nav-tab" data-tab="exam">模擬試験</button>
+        <button class="nav-tab" data-tab="stats">成績・弱点</button>
+        <button class="nav-tab" data-tab="share">設定・配布</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button id="theme-btn" class="icon-btn" title="ダークモード切替" aria-label="ダークモード切替">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: 分野別演習 (案A) ==================== -->
+    <section id="view-dojo" class="view active">
+
+      <!-- Filter Panel -->
+      <div class="card filter-panel">
+        <button id="filter-toggle-btn" class="filter-summary-bar" type="button">
+          <div class="filter-summary-left">
+            <span class="badge badge-primary">出題条件</span>
+            <span id="filter-summary-text" style="font-weight:700;">全範囲・基本＋応用・シャッフル（60問）</span>
+          </div>
+          <span id="filter-caret" style="font-weight:700;color:var(--primary);white-space:nowrap;">条件を変更 ▾</span>
+        </button>
+
+        <div id="filter-body" class="filter-body">
+          <div class="filter-section">
+            <div class="filter-label">
+              <span>出題分野（PGL Ver.4.0 構成）</span>
+              <span style="display:flex;gap:8px;">
+                <button type="button" id="btn-part-all" style="color:var(--primary);font-weight:700;">すべて選択</button>
+                <button type="button" id="btn-part-none" style="color:var(--text-muted);font-weight:700;">解除</button>
+              </span>
+            </div>
+            <div id="part-checkboxes" class="check-grid"></div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label"><span>問題区分（例題25問に準拠）</span></div>
+            <div class="seg-group" id="type-group">
+              <button type="button" class="seg-btn active" data-val="all">基本＋応用</button>
+              <button type="button" class="seg-btn" data-val="基本問題">基本問題のみ</button>
+              <button type="button" class="seg-btn" data-val="応用問題">応用問題のみ（ケース）</button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-label"><span>出題対象・出題順</span></div>
+            <div class="seg-group" id="status-group" style="margin-bottom:8px;">
+              <button type="button" class="seg-btn active" data-val="all">すべての問題</button>
+              <button type="button" class="seg-btn" data-val="unanswered">未出題のみ</button>
+              <button type="button" class="seg-btn" data-val="wrong">間違えた問題</button>
+              <button type="button" class="seg-btn" data-val="flagged">ふせん問題</button>
+            </div>
+            <div class="seg-group" id="order-group">
+              <button type="button" class="seg-btn active" data-val="shuffle">シャッフル出題</button>
+              <button type="button" class="seg-btn" data-val="seq">問題番号順</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--border-soft);">
+            <span id="filter-match-count" style="font-size:13px;font-weight:700;color:var(--text-sub);">該当：60問</span>
+            <button type="button" id="btn-apply-filter" class="btn btn-primary btn-sm">この条件で演習スタート</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Compact Score Strip -->
+      <div class="card mobile-strip">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge badge-neutral" id="mob-progress">1 / 60</span>
+          <span style="font-weight:700;">正答 <span id="mob-score">0/0</span></span>
+        </div>
+        <span class="badge badge-success" id="mob-rate">0%</span>
+      </div>
+
+      <!-- 案A Classic 2-Column Workspace -->
+      <div class="dojo-grid">
+        <!-- Left Main Quiz Area -->
+        <div class="card quiz-card" id="dojo-quiz-card">
+          <div id="dojo-empty" style="display:none;text-align:center;padding:36px 12px;">
+            <div style="font-size:32px;margin-bottom:8px;">📭</div>
+            <div style="font-weight:800;margin-bottom:6px;">条件に一致する問題がありません</div>
+            <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">「未出題」「誤答」「ふせん」の絞り込みや分野設定を変更してください。</p>
+            <button type="button" id="btn-reset-filters" class="btn btn-primary btn-sm">全問題（60問）に戻す</button>
+          </div>
+
+          <div id="dojo-active">
+            <div class="quiz-meta">
+              <div class="quiz-meta-left">
+                <span id="q-type-badge" class="badge badge-primary">基本問題</span>
+                <span id="q-part-badge" class="badge badge-neutral">第1部</span>
+                <span id="q-theme-text" class="quiz-theme">登場人物と役割</span>
+              </div>
+              <button type="button" id="dojo-flag-btn" class="flag-btn">🏷️ ふせん</button>
+            </div>
+
+            <div class="q-box">
+              <div class="q-num" id="q-num-label">〔問-1〕</div>
+              <p class="q-text" id="q-body-text">問題を読み込み中です…（この表示のまま変わらない場合は、Safari / Chrome 等のブラウザで開いてください）</p>
+              <div id="q-subitems" class="q-subitems" style="display:none;"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:12px;color:var(--text-muted);">
+              <span>選択肢をタップして解答（右の×で消去法）</span>
+              <span id="q-past-stat"></span>
+            </div>
+
+            <div id="dojo-choices" class="choices-list"></div>
+
+            <!-- Explanation -->
+            <div id="dojo-exp" class="exp-box">
+              <div class="exp-head">
+                <div id="dojo-verdict" class="verdict"></div>
+                <span id="dojo-ref" class="badge badge-primary"></span>
+              </div>
+              <p id="dojo-exp-main" class="exp-main"></p>
+              <div id="dojo-exp-choices" class="exp-choices"></div>
+            </div>
+
+            <div class="quiz-actions">
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="btn-prev" class="btn btn-outline btn-sm">← 前</button>
+                <button type="button" id="btn-retry" class="btn btn-outline btn-sm">やり直す</button>
+              </div>
+              <button type="button" id="btn-next" class="btn btn-primary">次の問題へ →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dojo Score Sidebar -->
+        <aside class="sidebar">
+          <div class="card side-card">
+            <h3 class="side-title">
+              <span>今回の演習成績</span>
+              <span id="side-pos" style="font-family:monospace;">1 / 60</span>
+            </h3>
+            <div class="score-big">
+              <div>
+                <span id="side-correct" class="score-num">0</span>
+                <span style="font-size:13px;color:var(--text-muted);"> / <span id="side-answered">0</span> 問正解</span>
+              </div>
+              <span id="side-rate" class="badge badge-neutral">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="side-bar" class="progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <div class="card side-card">
+            <h3 class="side-title">
+              <span>解答履歴マップ</span>
+              <span style="font-size:11px;font-weight:600;">タップで移動</span>
+            </h3>
+            <div id="history-map" class="history-grid"></div>
+          </div>
+
+          <div class="card side-card">
+            <h3 class="side-title"><span>累計・分野別正答率</span></h3>
+            <div id="side-cat-bars" class="cat-bar-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 模擬試験モード ==================== -->
+    <section id="view-exam" class="view">
+      <!-- Exam Setup Screen -->
+      <div id="exam-setup" class="card" style="padding:22px;max-width:680px;margin:0 auto;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span class="badge badge-warn">CBT模擬試験モード</span>
+          <span class="badge badge-neutral">合格目安 70%</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:19px;">本番形式で実力チェック</h2>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--text-sub);">
+          全範囲（第1部〜第4部・参考資料）から基本問題・応用問題をバランス良く出題します。試験中は解説を隠し、終了後に一括採点と全問振り返りを行えます。
+        </p>
+
+        <div class="two-col" style="margin-bottom:16px;">
+          <div class="card" style="padding:14px;background:var(--surface-sub);box-shadow:none;">
+            <div style="font-weight:800;margin-bottom:4px;">⚡ ハーフ模試（15問 / 20分）</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">スキマ時間でも完結できる実力確認セット</div>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="startExam(15, 20)">15問模試を開始</button>
+          </div>
+          <div class="card" style="padding:14px;background:var(--surface-sub);box-shadow:none;">
+            <div style="font-weight:800;margin-bottom:4px;">🎯 標準模試（25問 / 35分）</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">例題25問と同構成（基本13問＋応用12問）</div>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="startExam(25, 35)">25問模試を開始</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px;background:var(--surface-sub);box-shadow:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div style="font-weight:800;">🏆 全問総仕上げ模試（60問 / 80分）</div>
+            <div style="font-size:13px;color:var(--text-muted);">収録全60問を一気に通し演習</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="startExam(60, 80)">60問模試を開始</button>
+        </div>
+      </div>
+
+      <!-- Active Exam Screen -->
+      <div id="exam-runner" style="display:none;">
+        <div class="card exam-banner">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-primary" id="exam-title-badge">25問模試</span>
+            <span id="exam-answered-count" style="font-size:13px;font-weight:700;">解答済 0 / 25</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="exam-timer" class="timer-pill">35:00</span>
+            <button type="button" id="btn-finish-exam" class="btn btn-primary btn-sm">採点して終了</button>
+          </div>
+        </div>
+
+        <div id="exam-q-strip" class="exam-q-strip"></div>
+
+        <div class="card quiz-card">
+          <div class="quiz-meta">
+            <div class="quiz-meta-left">
+              <span id="eq-type-badge" class="badge badge-primary"></span>
+              <span id="eq-part-badge" class="badge badge-neutral"></span>
+              <span id="eq-theme-text" class="quiz-theme"></span>
+            </div>
+            <button type="button" id="exam-flag-btn" class="flag-btn">⚑ あとで見直す</button>
+          </div>
+          <div class="q-box">
+            <div class="q-num" id="eq-num-label"></div>
+            <p class="q-text" id="eq-body-text"></p>
+            <div id="eq-subitems" class="q-subitems" style="display:none;"></div>
+          </div>
+          <div id="exam-choices" class="choices-list"></div>
+          <div class="quiz-actions">
+            <button type="button" id="btn-exam-prev" class="btn btn-outline btn-sm">← 前の問題</button>
+            <button type="button" id="btn-exam-next" class="btn btn-primary btn-sm">次の問題 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Result Screen -->
+      <div id="exam-result" style="display:none;">
+        <div class="card" style="padding:20px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div id="exam-pass-badge" class="badge badge-success" style="margin-bottom:6px;">合格ライン達成</div>
+              <h2 style="margin:0;font-size:22px;" id="exam-result-score">20 / 25 問正解（80%）</h2>
+              <div id="exam-result-sub" style="font-size:13px;color:var(--text-muted);margin-top:4px;"></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-exam-filter-wrong" class="btn btn-outline btn-sm">誤答のみ表示</button>
+              <button type="button" id="btn-exam-back" class="btn btn-primary btn-sm">模試メニューへ戻る</button>
+            </div>
+          </div>
+        </div>
+        <div id="exam-review-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 成績・弱点分析 ==================== -->
+    <section id="view-stats" class="view">
+      <div class="stats-grid">
+        <div class="card stat-tile">
+          <div class="stat-tile-label">累計解答数</div>
+          <div class="stat-tile-val" id="st-total">0</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-label">累計正答率</div>
+          <div class="stat-tile-val" id="st-rate">0%</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-label">網羅率（全60問）</div>
+          <div class="stat-tile-val" id="st-cover">0%</div>
+        </div>
+        <div class="card stat-tile">
+          <div class="stat-tile-label">ふせん登録</div>
+          <div class="stat-tile-val" id="st-flags">0問</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card side-card">
+          <h3 class="side-title"><span>分野別 習得状況</span></h3>
+          <div id="st-part-bars" class="cat-bar-list"></div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-soft);display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickLaunchFilter('wrong')">🎯 誤答問題だけ演習</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickLaunchFilter('flagged')">🏷️ ふせん問題だけ演習</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quickLaunchFilter('unanswered')">✨ 未出題だけ演習</button>
+          </div>
+        </div>
+
+        <div class="card side-card">
+          <h3 class="side-title"><span>基本問題 vs 応用問題 ＆ 苦手問題</span></h3>
+          <div id="st-type-bars" class="cat-bar-list" style="margin-bottom:14px;"></div>
+          <div class="filter-label"><span>よく間違える問題（最大5件）</span></div>
+          <div id="st-weak-list" style="display:flex;flex-direction:column;gap:7px;font-size:13px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 設定・友達へ配布 ==================== -->
+    <section id="view-share" class="view">
+      <div class="two-col">
+        <div class="card side-card">
+          <h3 class="side-title"><span>📱 友達（2〜3人）への配布ガイド</span></h3>
+          <p style="font-size:13.5px;margin:0 0 10px;color:var(--text-sub);">
+            このアプリは<strong>外部サーバー不要・単一HTMLファイル完結</strong>で作られています。学習記録は各人のスマホ／PCのブラウザ内に自動保存されます。
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;">
+            <div style="padding:11px;border-radius:9px;background:var(--surface-sub);border:1px solid var(--border-soft);">
+              <strong>方法1：URLを作ってLINEで送る（スマホ一番おすすめ）</strong>
+              <div style="color:var(--text-sub);margin-top:4px;">
+                無料静的ホスティング（Netlify Drop や GitHub Pages 等）にこのHTMLファイル1つを置くだけで専用URLが発行されます。友達はURLをタップし「ホーム画面に追加」するとアプリのように使えます。
+              </div>
+            </div>
+            <div style="padding:11px;border-radius:9px;background:var(--surface-sub);border:1px solid var(--border-soft);">
+              <strong>方法2：HTMLファイルをそのまま送る</strong>
+              <div style="color:var(--text-sub);margin-top:4px;">
+                PCやAndroidではファイルをそのままブラウザで開いてオフライン演習できます。iPhoneの場合は「ファイル」アプリに保存してHTMLビューアまたはSafari共有経由で開くか、方法1のURL共有がスムーズです。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card side-card">
+          <h3 class="side-title"><span>💾 学習履歴のバックアップ・初期化</span></h3>
+          <p style="font-size:13.5px;margin:0 0 12px;color:var(--text-sub);">
+            スマホとPC間で学習履歴やふせんを引き継ぎたい場合、JSONファイルで書き出し・読み込みができます。
+          </p>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <button type="button" id="btn-export-json" class="btn btn-outline">📤 学習履歴を書き出す（JSON）</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              📥 学習履歴を読み込む（JSON）
+              <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+            </label>
+            <hr style="border:none;border-top:1px solid var(--border-soft);margin:4px 0;" />
+            <button type="button" id="btn-clear-data" class="btn btn-danger">🗑️ 学習履歴とふせんをすべて初期化</button>
+          </div>
+
+          <div style="margin-top:14px;padding:10px 12px;border-radius:9px;background:var(--surface-sub);border:1px solid var(--border-soft);font-size:12px;color:var(--text-muted);">
+            <strong>準拠教材：</strong>ITコーディネータプロセスガイドライン Ver.4.0（全60問はすべてPGL Ver.4.0の本文・表・図・参考資料・用語解説の記述をもとに作成しています）。私的学習・身内での学習目的でご利用ください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="モバイルナビゲーション">
+    <div class="mobile-bottom-inner">
+      <button class="mob-nav-btn active" data-tab="dojo"><span class="ico">📝</span><span>演習</span></button>
+      <button class="mob-nav-btn" data-tab="exam"><span class="ico">⏱️</span><span>模試</span></button>
+      <button class="mob-nav-btn" data-tab="stats"><span class="ico">📊</span><span>成績</span></button>
+      <button class="mob-nav-btn" data-tab="share"><span class="ico">📤</span><span>配布・設定</span></button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 問題データベース（全60問）
+    // すべて『ITコーディネータプロセスガイドライン Ver.4.0』の記述のみに基づく
+    // =========================================================================
+    const PARTS = [
+      { id: 'P0', label: '第1部 デジタル経営について', short: '第1部' },
+      { id: 'C1', label: '第2部 デジタル経営成長サイクル（C1）', short: '第2部 C1' },
+      { id: 'C2', label: '第3部 価値実現サイクル（C2）', short: '第3部 C2' },
+      { id: 'CB', label: '第4部 デジタル経営共通基盤（CB）', short: '第4部 CB' },
+      { id: 'REF', label: '参考資料・用語解説', short: '参考・用語' }
+    ];
+
+    const QUESTIONS = [
+      // ==================== 第1部 デジタル経営について (10問) ====================
+      {
+        id: 1, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営の定義',
+        text: 'ITコーディネータ協会が定義する「デジタル経営」の説明として最も適切なものはどれか。',
+        choices: [
+          '大量の情報（ビッグデータ）を活用することにより、創造的で活力ある発展が可能となる社会のこと。',
+          'デジタル社会における経営環境の変化を洞察し、戦略に基づいたデータとITの利活用による経営の変革により、企業の健全で持続的な成長を導く経営手法のこと。',
+          'データやデジタル技術を利活用して既存システムをクラウドへ移行し、インフラコストのみを削減する活動のこと。',
+          '経営目標の達成と企業理念の実現に向けて、顧客満足や利益の創出などを通じて経営者の事業に対する思いを実現する活動全般のこと。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第1部第1章 p.3-4',
+        exp: 'ITコーディネータ協会では、「デジタル社会における経営環境の変化を洞察し、戦略に基づいたデータとITの利活用による経営の変革により、企業の健全で持続的な成長を導く経営手法」をデジタル経営と定義している。',
+        choiceExps: [
+          '誤り。これはデジタル社会形成基本法における「デジタル社会」の定義である（第1部第1章 p.3-4）。',
+          '正解。ITコーディネータ協会による「デジタル経営」の定義そのものである（第1部第1章 p.3）。',
+          '誤り。デジタル技術は単なる効率化・コスト削減のツールではなく、経営の変革と持続的成長を導くために利活用する（第1部第1章 p.3）。',
+          '誤り。これは「経営の目的」に関する記述である（第1部第1章 p.4）。'
+        ]
+      },
+      {
+        id: 2, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル技術の進化',
+        text: 'デジタル経営を取り巻くデジタル技術の進化に関する記述のうち、最も適切なものはどれか。',
+        choices: [
+          'IoTは暗号技術を使って取引記録を時系列につなげ、分散的に処理・記録することでサプライチェーンに革新をもたらす技術である。',
+          'ブロックチェーンはリアルとデジタルの接点となる技術であり、リアルの世界の様々なデータをリアルタイムに収集しクラウド上等に蓄積する。',
+          'BizDevOpsは、DevOpsにビジネス領域を巻き込み、ビジネス部門と開発・運用の各部門との連携を強め、製品やサービスを迅速に市場投入し継続的改善を実現するプラットフォームである。',
+          '生成AIは予測AIや認識AIのみを指し、自然言語生成によるコミュニケーション支援や創作活動の補助には適さない。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第1部第1章 p.3・用語解説 p.136, 148',
+        exp: 'DevOpsにビジネス領域を巻き込んだBizDevOpsは、ビジネス部門と開発・運用の各部門との連携を強め、企業のプロダクトやサービスを迅速に市場投入し、継続的な改善を実現するプラットフォームとなっている。',
+        choiceExps: [
+          '誤り。暗号技術で取引記録を時系列につなげるのは「ブロックチェーン」の説明である（第1部第1章 p.3、用語解説 p.148）。',
+          '誤り。リアルとデジタルの接点となりデータを収集・蓄積するのは「IoT」の説明である（第1部第1章 p.3）。',
+          '正解。BizDevOpsの説明として適切である（第1部第1章 p.3、用語解説 p.136）。',
+          '誤り。従来からの予測AIや認識AIだけでなく生成AIも実用化が進み、特に自然言語生成は顧客対応から創作活動の補助まで幅広い利活用が期待されている（第1部第1章 p.3）。'
+        ]
+      },
+      {
+        id: 3, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営における価値',
+        text: 'デジタル経営における4つの価値（顧客価値・事業価値・企業価値・社会価値）に関する記述として適切なものはどれか。',
+        choices: [
+          '顧客が抱える課題や欲求を解決できる状態をPMfit（Product-Market fit）といい、これにより顧客価値が形成される。',
+          '商品等が市場で競争力を獲得した状態をPSfit（Problem-Solution fit）といい、事業価値の前提となる。',
+          '企業価値は単一事業の売上や利益のみによって決定され、財務状況やリスク管理能力は評価に影響しない。',
+          '経済的な利益を超えた社会課題への貢献を社会価値といい、企業が社会価値に取り組むことは顧客価値・事業価値・企業価値の向上に影響を与える。'
+        ],
+        answer: 4,
+        ref: 'PGL Ver.4.0 第1部第1章 図1.1.1 p.4-6',
+        exp: '社会課題への貢献を「社会価値」といい、企業が社会価値に取り組むことは、顧客価値・事業価値・企業価値の向上に影響を与える（図1.1.1参照）。また、これら4つの価値を企業や経営者がどう捉えているかを「価値観」という。',
+        choiceExps: [
+          '誤り。顧客の課題や欲求が解決できる状態は「PSfit（Problem-Solution fit）」である（第1部第1章 p.4）。',
+          '誤り。商品等が市場で競争力を獲得した状態は「PMfit（Product-Market fit）」である（第1部第1章 p.5）。',
+          '誤り。企業価値は各事業の事業価値に加え、将来の事業構造や成長見通し、資産・負債の財務状況、戦略的方向性、リスク管理能力、イノベーションへの取り組み等多岐に渡る要素が影響する（第1部第1章 p.5）。',
+          '正解。社会価値の定義と他の3つの価値との関係として適切である（第1部第1章 p.5-6）。'
+        ]
+      },
+      {
+        id: 4, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: '経営理念と企業文化',
+        text: 'デジタル経営を支える経営理念および企業文化に関する記述として適切なものはどれか。',
+        choices: [
+          '環境変化が激しいデジタル社会では、経営理念よりも短期的な業績や商品サービスの観点のみで判断を行うことが重視される。',
+          '企業文化は日々の仕事から自然に醸成されるのを待つべきであり、企業としての行動指針を示して意図をもって醸成すべきではない。',
+          'エンゲージメントとは、従業員が自身の職務に対して深い関心と情熱を持ち、組織の成功に積極的に貢献しようとする意欲のことであり、高まると職場定着率や従業員満足（ES）の向上につながる。',
+          'ESGやSDGsを基準に企業を評価するのは投資家や金融機関に限られ、従業員や就職先を検討している人は対象に含まれない。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第1部第2章 p.7-8',
+        exp: 'エンゲージメントは、従業員が自身の職務に対して深い関心と情熱を持ち、組織の成功に積極的に貢献しようとする意欲を指す。エンゲージメントが高まると職場定着率がよくなり、従業員満足（ES）の向上にもつながる。',
+        choiceExps: [
+          '誤り。経営理念はデジタル経営を支える根幹であり、短期的な観点だけでなく中長期的な企業の継続性の観点で社会課題に取り組むことが求められる（第1部第2章 p.7）。',
+          '誤り。企業文化は日々の仕事から徐々に醸成される一方、ある程度意図をもって醸成していくことも必要であり、明確な行動指針が重要である（第1部第2章 p.8）。',
+          '正解。ダイバーシティとエンゲージメントに関する記述として適切である（第1部第2章 p.8）。',
+          '誤り。顧客、従業員、就職先を検討している人、投資家、金融機関、外部パートナー等、様々なステークホルダーがESGやSDGsを基準に企業を評価している（第1部第2章 p.7）。'
+        ]
+      },
+      {
+        id: 5, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営を支える人材と役割',
+        text: 'デジタル経営を支える登場人物のうち、「運用リーダー」の役割として適切なものはどれか。',
+        choices: [
+          'リーダーシップを発揮してデジタル経営の方向性や目標を示し、ステークホルダーに変革実行に向けた動機づけを行う。',
+          '経営者から命を受けて、デジタル経営の進め方と基本原則を理解し、率先して実践することでデジタル経営を推進し実現させる。',
+          '顧客や現場の声を受けて環境変化に対する気付きを得て、デジタル経営推進者と迅速に共有し、開発リーダーとともに継続的な改善を図る。',
+          '外部の専門家として助言や支援を行い、最終的には社内人材が役割を担えるように育成していく。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第1部第3章 p.9-11',
+        exp: '運用チームはITシステムを利活用する現場（市場や業務）に近い場所にいるため、運用リーダーは顧客や現場の声から得た気付きの情報を迅速にデジタル経営推進者と共有して全体最適を探り、開発リーダーとともに継続的な改善を図ることが求められる。',
+        choiceExps: [
+          '誤り。経営者の役割である（第1部第3章 p.9）。',
+          '誤り。デジタル経営推進者の役割である（第1部第3章 p.9）。',
+          '正解。運用リーダーの役割である（第1部第3章 p.10-11）。',
+          '誤り。デジタル経営支援者の役割である（第1部第3章 p.11）。'
+        ]
+      },
+      {
+        id: 6, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: '登場人物と役割（表1.3.1）',
+        text: 'PGL Ver.4.0の「表1.3.1 登場人物と役割」において、経営者（事業責任者）が「主担当（◎）」を担うプロセス・アクティビティの組合せとして適切なものはどれか。',
+        subitems: [
+          'a. 変革・成長プロセス（P1）',
+          'b. デジタル経営戦略プロセス（P2）',
+          'c. サイクルマネジメント（CB-1）',
+          'd. 組織学習（CB-5）'
+        ],
+        choices: [
+          'a，b，c',
+          'a，b，d',
+          'a，c，d',
+          'b，c，d'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第1部第3章 表1.3.1 p.11',
+        exp: '表1.3.1において、経営者（事業責任者）が主担当（◎）を担うのは、変革・成長プロセス（P1）、デジタル経営戦略プロセス（P2）、およびデジタル経営共通基盤の組織学習（CB-5）の3つである。',
+        choiceExps: [
+          '誤り。cのサイクルマネジメント（CB-1）の主担当（◎）はデジタル経営推進者である（表1.3.1 p.11）。',
+          '正解。P1、P2、CB-5の3つが経営者（事業責任者）の主担当（◎）である（表1.3.1 p.11）。',
+          '誤り。cはデジタル経営推進者が主担当であり、bが含まれていない（表1.3.1 p.11）。',
+          '誤り。cはデジタル経営推進者が主担当であり、aが含まれていない（表1.3.1 p.11）。'
+        ]
+      },
+      {
+        id: 7, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営プロセスの構造',
+        text: 'デジタル経営プロセスの構造および2つのサイクル（C1・C2）の関係性に関する記述として適切なものはどれか。',
+        choices: [
+          'デジタル経営成長サイクル（C1）のタスクを実行している間は、価値実現サイクル（C2）のタスクは停止し直列で進める必要がある。',
+          '6つのプロセス（P1〜P6）はすべて複数のアクティビティに細分化されており、アクティビティを内包しないプロセスは存在しない。',
+          'デジタル経営成長サイクル（C1）と価値実現サイクル（C2）は並行で実行され、自律的に回転を続けながら経営方針の決定があればC2が俊敏に活動を変革していく。',
+          'サイクルには明確な終点が定められており、1回の反復を完了するとサイクルは終了する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第1部第4章 p.14-15, 22',
+        exp: 'C1とC2は経営方針の決定とそれに基づく実行という順序性はあるものの、直列ではなく並行で実行される。2つのサイクルは自律的に回転を続けながら連携する。',
+        choiceExps: [
+          '誤り。C1とC2は直列の関係ではなく並行で実行するものである（第1部第4章 p.14）。',
+          '誤り。デジタル経営戦略プロセス（P2）、デジタル経営実行計画プロセス（P3）、提供価値検証プロセス（P6）はアクティビティを内包していない（第1部第4章 p.14）。',
+          '正解。2つのサイクルの関係性として適切である（第1部第4章 p.14-15）。',
+          '誤り。企業及び事業がゴーイングコンサーンである限りサイクルに終点はなく、反復が終了するのは撤退するときである（第1部第4章 p.22）。'
+        ]
+      },
+      {
+        id: 8, part: 'P0', type: '基本問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営成熟度の4つの評価視点',
+        text: 'デジタル経営成熟度の4つの評価視点のうち、「デジタル経営ガバナンス」が評価する内容として適切なものはどれか。',
+        choices: [
+          '経営者のリーダーシップのもと、経営者と従業員が一体となって変革を進める企業風土が醸成されているかを評価する。',
+          'サイクルマネジメント（CB-1）及びモニタリング＆コントロール（CB-3）によって、2つのサイクルが適切に運用されているかを評価する。',
+          'リスキリングを含めた教育研修やヘルプデスク、情報セキュリティ、BCP等、システムを安定稼働させる仕組みと遂行能力を評価する。',
+          '事業範囲の拡大や業務改革による生産性・事業スピードの向上等に、データとITを徹底的に利活用しているかを評価する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第1部第4章 p.17',
+        exp: '「デジタル経営ガバナンス」では、サイクルマネジメント（CB-1）及びモニタリング＆コントロール（CB-3）アクティビティによって、デジタル経営実現に向けて当ガイドラインの2つのサイクルが適切に運用されているかを評価する。',
+        choiceExps: [
+          '誤り。「デジタル経営マインド」の評価内容である（第1部第4章 p.17）。',
+          '正解。「デジタル経営ガバナンス」の評価内容である（第1部第4章 p.17）。',
+          '誤り。「デジタル環境」の評価内容である（第1部第4章 p.17）。',
+          '誤り。「デジタル利活用」の評価内容である（第1部第4章 p.17）。'
+        ]
+      },
+      {
+        id: 9, part: 'P0', type: '応用問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営を成功に導く10の基本原則',
+        text: 'A社では回転の速い新たなシステム開発プロジェクトを進めているが、業務部門の利用者からの協力やフィードバックが十分に得られず、完成度の低下が懸念されている。リーダーが明確なメッセージを発して理解と共感を高め、良好なユーザーエクスペリエンスを提供し続けることで利用者の参画意識を高めようとしている。この取り組みに最も合致する「10の基本原則」はどれか。',
+        choices: [
+          '基本原則5：全体視点で捉える（全体最適の原則）',
+          '基本原則6：自前主義から共創へ（オープンな共創の原則）',
+          '基本原則7：利用者との関係をより深める（利用者動機付けの原則）',
+          '基本原則10：データ重視の意思決定へ（ファクトベースの原則）'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第1部第4章 p.24-26',
+        exp: '基本原則7「利用者との関係をより深める（利用者動機付けの原則）」では、利用者からのフィードバックがシステムの納期と完成度を左右するため、リーダーが明確なメッセージを発して理解と共感を高め、良好なUXを提供し続けることで参画意識を高めることが示されている。',
+        choiceExps: [
+          '誤り。全体最適の原則は個別議論に陥らず全体視点で俯瞰することを指す（第1部第4章 p.24）。',
+          '誤り。オープンな共創の原則は外部との共創も行えるオープンで自由な共創風土をつくることを指す（第1部第4章 p.25）。',
+          '正解。利用者動機付けの原則の具体的内容に合致する（第1部第4章 p.25）。',
+          '誤り。ファクトベースの原則は経験や勘ではなくデータ収集・可視化に基づく判断を重視することを指す（第1部第4章 p.26）。'
+        ]
+      },
+      {
+        id: 10, part: 'P0', type: '応用問題',
+        chapter: '「デジタル経営について」からの問題',
+        topic: 'デジタル経営プロセスの適用例',
+        text: 'B社は新規事業開発によって新たな顧客価値を創出することを目指し、変革・成長プロセス（P1）で変革構想を意思決定し、デジタル経営戦略プロセス（P2）で仮説を立てた。しかし新規分野であるため机上の情報収集と分析だけでは事業化の判断材料が揃わない。次にB社が採るべき進め方として最も適切なものはどれか。',
+        choices: [
+          '事業化の判断に必要な情報がすべて揃うまで、デジタル経営戦略プロセス（P2）内で机上の市場調査と分析を継続する。',
+          '価値実現サイクル（C2）を軽量な計画で実行してプロトタイプ等の開発・導入と現場からの情報収集を行い、検証結果をデジタル経営戦略プロセス（P2）へフィードバックする。',
+          '仮説の検証を行わずに直ちに本格的な基幹システムを一括開発し、全面稼働後に顧客価値を評価する。',
+          '価値実現サイクル（C2）の実行中は、変革・成長プロセス（P1）における継続的な情報収集を完全に中断する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第1部第4章 図1.4.5 p.18-20',
+        exp: '新たな分野へのチャレンジでは机上の分析だけで判断材料が収集できないことが多いため、仮説検証のための価値実現サイクル（C2）を軽量な計画で実行し、プロトタイプ等で市場・現場から情報収集し、P6検証・P3評価を経てP2へフィードバックする。',
+        choiceExps: [
+          '誤り。机上の情報収集・分析だけでは判断に必要な情報が収集できないことが多く、時間をかけ過ぎると戦略が陳腐化する（第1部第4章 p.19、第2部 p.31）。',
+          '正解。図1.4.5「新たな顧客価値の創出を行う場合のプロセスの実行順序」に沿った適切な進め方である（第1部第4章 p.19-20）。',
+          '誤り。仮説検証なしに大規模開発を行うことはリスクが高く、まず軽量なC2で事業化の可能性を検証すべきである（第1部第4章 p.19-20）。',
+          '誤り。C1の変革・成長プロセス（P1）では新たな変革に向けた情報収集を継続的に並行して行う（第1部第4章 p.19）。'
+        ]
+      },
+
+      // ==================== 第2部 デジタル経営成長サイクル（C1） (12問) ====================
+      {
+        id: 11, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: 'C1の登場人物と役割',
+        text: 'デジタル経営成長サイクル（C1）における「デジタル経営推進者」の役割として適切なものはどれか。',
+        choices: [
+          '変革構想に基づいて策定・実行された経営戦略に対して最終的な責任を負う。',
+          'C1には一切関与せず、価値実現サイクル（C2）の実行段階からのみ参画する。',
+          'P1では担当事業分野の情報収集やフィージビリティスタディ等を推進し、P2の仮説検証型の情報収集・分析ではC2の実行を主導する。',
+          '外部の専門家として助言のみを行い、C2からC1へのフィードバックには関与しない。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第2部 登場人物と役割 p.29-30',
+        exp: 'デジタル経営推進者はC1においても経営者とともに積極的に活動する。P1では担当事業分野の情報収集や社外人材との共創・フィージビリティスタディを推進し、P2では戦略立案を支援しPoC等の仮説検証でC2実行を主導、C2からC1へのフィードバックも中心になって行う。',
+        choiceExps: [
+          '誤り。経営戦略に対して最終的な責任を負うのは「経営者」である（第2部 p.29）。',
+          '誤り。デジタル経営推進者は自身の活動を方向付けるC1の過程でも経営者とともに積極的に活動する必要がある（第2部 p.30）。',
+          '正解。C1におけるデジタル経営推進者の役割として適切である（第2部 p.30）。',
+          '誤り。外部の専門家として助言するのはデジタル経営支援者であり、C2からC1へのフィードバックはデジタル経営推進者が中心になって行う（第2部 p.30）。'
+        ]
+      },
+      {
+        id: 12, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: '変革認識アクティビティ（P1-1）',
+        text: '変革・成長プロセス（P1）の変革認識アクティビティ（P1-1）のタスク4「変革への意思決定」において作成され、デジタル経営戦略プロセス（P2）のインプットとなる成果物の例はどれか。',
+        choices: [
+          '現状のデジタル経営成熟度',
+          '経営課題リスト',
+          '変革構想書、変革の表明',
+          'デジタル経営戦略企画書'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第2部第1章 P1-1 タスク4 p.34-35・成果物一覧 p.124',
+        exp: 'P1-1のタスク4「変革への意思決定」では、変革認識や変革の可能性検討で得られたアウトプットである「変革構想書」「変革の表明」を作成し、デジタル経営戦略プロセス（P2）のインプットとする。',
+        choiceExps: [
+          '誤り。P1-2 タスク1「現状のデジタル経営成熟度の把握」の成果物例である（p.38, 124）。',
+          '誤り。P2 タスク2「経営環境情報の分析と経営課題の抽出」の成果物例である（p.45, 124）。',
+          '正解。P1-1 タスク4「変革への意思決定」の成果物例である（p.34-35, 124）。',
+          '誤り。P2 タスク6「デジタル経営戦略策定」の成果物例である（p.50, 124）。'
+        ]
+      },
+      {
+        id: 13, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: '変革の可能性を発見（P1-1 タスク3）',
+        text: '変革認識アクティビティ（P1-1）のタスク3「変革の可能性を発見」に関する記述として適切なものはどれか。',
+        choices: [
+          '変革の可能性発見の検討観点と手順は、表2.1.1に示す4つに厳密に固定し、状況による変更は避けるべきである。',
+          '同業他社や異業種と連携したオープンイノベーション、公募によるアイディアソン・ハッカソンの実施等は、変革の可能性を発見するのに有効な手段である。',
+          '変化は日常的に意識しなくても、重要な変化であれば偶然に気付いてから対応すれば十分である。',
+          '既存の業界内の分析のみに集中し、異業種や新興企業による新規参入や代替品の情報は対象外とする。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第2部第1章 P1-1 タスク2・3 p.33-34',
+        exp: '変革の可能性発見には従来からの観点だけでは難しい場合があるため、外部の観点を取り入れるオープンイノベーションや、公募によるアイディアソン、ハッカソンの実施等が有効な手段とされている。',
+        choiceExps: [
+          '誤り。検討の観点と手順は必ずしも固定的なものではなく、状況により変えていくべきとされている（第2部第1章 p.33）。',
+          '正解。P1-1 タスク3の記述として適切である（第2部第1章 p.34）。',
+          '誤り。変化は偶然に気付くのではなく、日常的に意識的に変化を捉えられるようにしておかなければ対応が遅れる（第2部第1章 p.34 留意点）。',
+          '誤り。異業種や新興企業による新規参入、代替品等、現在の業界内の分析だけでは得られない情報の収集が重要である（第2部第1章 p.33）。'
+        ]
+      },
+      {
+        id: 14, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: 'デジタル経営成熟度評価のレベル（P1-2）',
+        text: 'デジタル経営成熟度評価のレベル（表2.1.3）のうち、「組織全体で統合が進み、日常業務に不可欠」を主な特徴とする段階はどれか。',
+        choices: [
+          'レベル1：初期段階（探索）',
+          'レベル2：発展段階（形成）',
+          'レベル3：定義段階（統合）',
+          'レベル4：管理段階（データ駆動）'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第2部第1章 P1-2 タスク1 表2.1.3 p.37',
+        exp: '表2.1.3において、レベル3「定義段階（統合）」の主な特徴は「組織全体で統合が進み、日常業務に不可欠」と定義されている。',
+        choiceExps: [
+          '誤り。レベル1「初期段階（探索）」は「デジタル経営の必要性を認識しデジタルシフトを試みるが、断片的、属人的で場当たり的な性質」である（表2.1.3 p.37）。',
+          '誤り。レベル2「発展段階（形成）」は「部分的ではあるが、基本的な枠組みが形成され、再現性と理解度が向上」である（表2.1.3 p.37）。',
+          '正解。レベル3「定義段階（統合）」の特徴である（表2.1.3 p.37）。',
+          '誤り。レベル4「管理段階（データ駆動）」は「定量的に管理されたKPI等の指標を用いて、データを活用した意思決定と継続的な改善を促進」である（表2.1.3 p.37）。'
+        ]
+      },
+      {
+        id: 15, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: '4つの評価視点のインプット（P1-2 タスク1）',
+        text: 'デジタル経営成熟度の4つの評価視点のうち、「価値実現サイクル（C2）の活動に関係する視点」の組合せとして適切なものはどれか。',
+        subitems: [
+          'a. デジタル経営マインド',
+          'b. デジタル経営ガバナンス',
+          'c. デジタル環境',
+          'd. デジタル利活用'
+        ],
+        choices: [
+          'a，b',
+          'a，c',
+          'b，d',
+          'c，d'
+        ],
+        answer: 4,
+        ref: 'PGL Ver.4.0 第2部第1章 P1-2 タスク1 p.36',
+        exp: '4つの評価視点のうち、「デジタル経営マインド」と「デジタル経営ガバナンス」はデジタル経営全体に関わる視点であり、「デジタル環境」と「デジタル利活用」は価値実現サイクル（C2）の活動に関係する視点となる。',
+        choiceExps: [
+          '誤り。aとbは「デジタル経営全体に関わる視点」である（第2部第1章 p.36）。',
+          '誤り。aはデジタル経営全体に関わる視点である（第2部第1章 p.36）。',
+          '誤り。bはデジタル経営全体に関わる視点である（第2部第1章 p.36）。',
+          '正解。c「デジタル環境」とd「デジタル利活用」が価値実現サイクル（C2）の活動に関係する視点である（第2部第1章 p.36）。'
+        ]
+      },
+      {
+        id: 16, part: 'C1', type: '応用問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: 'デジタル経営成熟度レベルの目標設定（P1-2 タスク2）',
+        text: '中堅小売業A社がデジタル経営成熟度を評価したところ、「デジタル経営マインド」と「デジタル環境」はレベル2、「デジタル経営ガバナンス」と「デジタル利活用」はレベル0であった。次の目標レベルを設定する方針として最も適切なものはどれか。',
+        choices: [
+          '強みであるデジタル環境を最優先でレベル5まで引き上げ、他項目は当面レベル0のまま据え置く。',
+          'レベル0の項目は一気にレベル3へ引き上げ、レベル2の項目はすべてレベル5を最終目標に設定する。',
+          '特定の項目だけが突出しても全体のパフォーマンスは向上しないため、まずは全項目を1段階ずつレベル3までバランスよく成長させることを目安とし、その先でレベル4・5を目指す項目をビジョンと照らして検討する。',
+          'すべての企業は最終的に全項目でレベル5を達成しなければならないため、一律に全項目の目標をレベル5に設定する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第2部第1章 P1-2 タスク2 p.38',
+        exp: 'デジタル経営成熟度は特定の視点や項目のみ突出しても全体パフォーマンスは向上しない。現時点がレベル0〜2の場合は全項目を1段階ずつレベル3まで成長させることがひとつの目安となり、レベル5は必ずしも全ての企業が目指すものではなく自社のビジョンや目標と照らし合わせて検討する。',
+        choiceExps: [
+          '誤り。特定項目のみ突出しても全体のパフォーマンスは向上せず、バランスよく全体を成長させることが重要である（第2部第1章 p.38）。',
+          '誤り。レベル0から急にレベル3にするのではなく、1段階ずつレベルアップさせていく必要がある（第2部第1章 p.38）。',
+          '正解。段階的かつバランスよく成熟度を向上させる適切な方針である（第2部第1章 p.38）。',
+          '誤り。全てをレベル5に設定すればよいというわけではなく、どの項目でレベル4・5を目指し、どの項目をレベル3で留めるかをビジョンと照らして検討する（第2部第1章 p.38）。'
+        ]
+      },
+      {
+        id: 17, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: '全社戦略と事業戦略（P2 概要）',
+        text: 'デジタル経営戦略プロセス（P2）における「全社戦略」と「事業戦略」に関する記述として適切なものはどれか。',
+        choices: [
+          '全社戦略は多くの場合1年未満の短期計画として策定され、財務戦略や人事戦略は事業戦略の下位に置かれる。',
+          '1つの事業のみを展開する企業では全社戦略と事業戦略はほぼ同一となるため、既存事業の枠を超えた全社戦略の検討は不要である。',
+          '複数の事業を展開する企業では、全社的なミッション・ビジョン、経営目標、事業ポートフォリオ、事業間の資源配分を含んだ全社戦略の策定が必須である。',
+          '個々の事業戦略は全社戦略から完全に独立して策定し、全社目標との整合性は考慮しない。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第2部第2章 P2 概要 p.41',
+        exp: '複数の事業を展開する企業においては、全社的なミッション・ビジョンと経営目標、事業ポートフォリオ、事業間の資源配分を含んだ全社戦略の策定が必須であり、多くの場合3〜5年間程度を対象に中期計画として策定される。',
+        choiceExps: [
+          '誤り。全社戦略は多くの場合3〜5年間程度を対象に中期計画として策定され、財務戦略・人事戦略は全社戦略の一部を構成する機能別戦略である（第2部第2章 p.41）。',
+          '誤り。1つの事業を営む企業も、既存事業の将来性を吟味し新たな事業展開や業種・業態転換を検討するため、視野を広げた全社戦略検討の重要性に気づく必要がある（第2部第2章 p.41）。',
+          '正解。複数事業を展開する企業における全社戦略の記述として適切である（第2部第2章 p.41）。',
+          '誤り。個々の事業戦略の目標達成が、全社戦略の目標達成に貢献しミッション・ビジョンの実現に寄与するものとする必要がある（第2部第2章 p.41）。'
+        ]
+      },
+      {
+        id: 18, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: '経営環境情報の収集（P2 タスク1）',
+        text: 'デジタル経営戦略プロセス（P2）のタスク1「経営環境情報の収集」において、「内部環境情報収集」に分類される項目の適切な組合せはどれか。',
+        subitems: [
+          'a. 社外におけるベストプラクティス（知見）',
+          'b. 社内で活動しているビジネスパートナー（派遣、パートタイマー等）に関する情報',
+          'c. 業界特性（参入障壁）や業界の自主ルール等',
+          'd. 人材開発情報（採用、配置、育成、選抜、評価、人事管理等）'
+        ],
+        choices: [
+          'a，b',
+          'a，c',
+          'b，d',
+          'c，d'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第2部第2章 P2 タスク1 p.43-44',
+        exp: '内部環境情報収集には、技術・ノウハウ等の内部経営資源、社内ベストプラクティス、人材のモチベーションを高める仕組み、社内で活動しているビジネスパートナー（派遣、パートタイマー等）の情報、人材開発情報等が含まれる。',
+        choiceExps: [
+          '誤り。aの社外におけるベストプラクティスは外部環境情報である（第2部第2章 p.43）。',
+          '誤り。a・cともに外部環境情報である（第2部第2章 p.43）。',
+          '正解。bとdはいずれも内部環境情報収集の項目に該当する（第2部第2章 p.44）。',
+          '誤り。cの業界特性・自主ルール等は外部環境情報である（第2部第2章 p.43）。'
+        ]
+      },
+      {
+        id: 19, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: 'データ・IT利活用方針の定義（P2 タスク4）',
+        text: 'デジタル経営戦略プロセス（P2）のタスク4「データ・IT利活用方針の定義」における「ITマネジメント方針」で組み込んで検討するデジタル経営共通基盤（CB）のアクティビティはどれか。',
+        choices: [
+          'サイクルマネジメント（CB-1）とモニタリング＆コントロール（CB-3）',
+          'コミュニケーション（CB-2）と組織学習（CB-5）',
+          'セキュリティ（CB-4）のみ',
+          '組織学習（CB-5）のみ'
+        ],
+        answer: 1,
+        ref: 'PGL Ver.4.0 第2部第2章 P2 タスク4 p.46-47',
+        exp: 'タスク4の「②ITマネジメント方針」では、IT推進体制、ITガバナンス、投資・コスト管理の方針を検討する際、IT全体方針のほか、デジタル経営共通基盤のサイクルマネジメント（CB-1）やモニタリング＆コントロール（CB-3）を組み込んで検討する。',
+        choiceExps: [
+          '正解。ITマネジメント方針にはCB-1とCB-3を組み込んで検討する（第2部第2章 p.47）。',
+          '誤り。ITマネジメント方針で明示されているのはCB-1とCB-3である（第2部第2章 p.47）。',
+          '誤り。セキュリティ（CB-4）は「①IT全体方針」およびタスク5「経営リスク評価・対応」で組み込んで検討する（第2部第2章 p.46-47）。',
+          '誤り。組織学習（CB-5）は成熟度評価等の参照先であり、ITマネジメント方針の記述とは異なる（第1部 p.17、第2部 p.47）。'
+        ]
+      },
+      {
+        id: 20, part: 'C1', type: '基本問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: '経営リスク評価・対応（P2 タスク5）',
+        text: 'デジタル経営戦略プロセス（P2）のタスク5「経営リスク評価・対応」において、大地震、火災、パンデミック、事故、不祥事、情報漏洩、システムトラブル等の事象から引き起こされるリスクの名称はどれか。',
+        choices: [
+          '投機的リスク',
+          '純粋リスク',
+          '戦略的リスク',
+          '財務的リスク'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第2部第2章 P2 タスク5 p.47',
+        exp: '経営リスクには、大地震、津波、火災、テロ、パンデミック、事故、不祥事、情報漏洩、システムトラブル等の事象から引き起こされる「純粋リスク」と、経営判断によっての利益や損失から発生する「投機的リスク」がある。',
+        choiceExps: [
+          '誤り。投機的リスクは「経営判断によっての利益や損失から発生するリスク」である（第2部第2章 p.47）。',
+          '正解。災害・事故・情報漏洩・システムトラブル等から引き起こされるのは「純粋リスク」である（第2部第2章 p.47）。',
+          '誤り。PGLでは「純粋リスク」と「投機的リスク」の2つに区分している（第2部第2章 p.47）。',
+          '誤り。PGLの経営リスク区分の名称ではない（第2部第2章 p.47）。'
+        ]
+      },
+      {
+        id: 21, part: 'C1', type: '応用問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: 'デジタル経営戦略の策定・展開（P2 タスク6・7）',
+        text: '複数事業を展開するA社では、デジタル経営戦略を策定し、全社計画・事業計画・組織計画へと展開しようとしている。目標指標（KGI・KPI）の設定と収益測定のあり方として適切なものはどれか。',
+        choices: [
+          '全社レベルのKPIと事業レベルのKGIは独立して設定し、相互の連動性は求めない。',
+          '全社レベルのKPIに事業レベルのKGIを含めるなど企業全体と各事業で目標を連動させ、さらにKGI／KPIと財務指標の関係性を設定して収益で測定可能にする。',
+          'デジタル経営戦略の目標は達成時期（3年後等）の最終KGIのみを設定し、途中段階（1年後・2年後等）のKPIは設けない。',
+          '戦略の柔軟性を保つため、競争力向上のための資源配分は内部経営資源のみを対象とし、外部経営資源の活用は避ける。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第2部第2章 P2 タスク6・7 p.48-50',
+        exp: '目標は企業全体と各事業で連動させ、全社レベルのKPIには事業レベルのKGIが含まれる（p.48）。またデジタル経営戦略の活動を収益（財務指標）で測定可能にするため、KGI／KPIと財務指標の関係性を設定し管理する（p.50）。',
+        choiceExps: [
+          '誤り。全社と各事業の目標は全体最適の視点で連動・整合させる必要がある（第2部第2章 p.48, 50）。',
+          '正解。タスク6の目標連動とタスク7留意点の財務指標測定の双方に合致する（第2部第2章 p.48, 50）。',
+          '誤り。達成時期だけでなく、実施途中段階（1年後、2年後等）の達成状況を把握するためのKPIも設定する（第2部第2章 p.48）。',
+          '誤り。内部経営資源の最適配分だけでなく、パートナーシップ等の外部経営資源の積極的活用が必要である（第2部第2章 p.49 留意点）。'
+        ]
+      },
+      {
+        id: 22, part: 'C1', type: '応用問題',
+        chapter: '「デジタル経営成長サイクル（C1）」からの問題',
+        topic: 'デジタル経営戦略達成度評価（P2 タスク8）',
+        text: 'B社では価値実現サイクル（C2）を一巡させ、デジタル経営戦略達成度評価を実施している。数値で測定できるKGI／KPIの目標値と実測値の対比は完了したが、定量評価が困難な項目や、現場で感じられた経営環境変化への気付き情報の扱いに迷っている。B社が採るべき対応として適切なものはどれか。',
+        choices: [
+          '客観性を保つため、定量評価が困難な項目や現場の気付き情報は評価対象から除外し、数値データのみでプロセスを終了する。',
+          '定量評価が困難なものについては経営者、事業責任者、取引先、顧客等からヒアリングを行って問題点を抽出し、得られた気付き情報もC2からの気付き情報に加えて評価し、評価結果を変革・成長プロセス（P1）へ引き継ぐ。',
+          '差異分析で原因を特定した後は、評価結果を直接IT開発・導入プロセス（P4）へ引き継いで即座にシステム改修を行う。',
+          '戦略達成度評価はデジタル経営戦略プロセス（P2）のゴールであるため、評価報告書の作成をもって変革サイクルを完了させる。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第2部第2章 P2 概要・タスク8 p.42, 51',
+        exp: 'タスク8では、定量評価が困難なものについては経営者、事業責任者、取引先、顧客等からヒアリングを行い問題点を抽出する。ヒアリングで得られた経営環境変化への気付き情報もC2からの気付き情報に加えて評価し、評価結果はP1へ引き継ぎ次なる変革構想のインプットとする。',
+        choiceExps: [
+          '誤り。定量評価が困難な項目は関係者へのヒアリングで問題点を抽出し、気付き情報も加えて評価する必要がある（第2部第2章 p.51）。',
+          '正解。タスク8「デジタル経営戦略達成度評価」の進め方に合致する（第2部第2章 p.51）。',
+          '誤り。P2の評価結果は変革・成長プロセス（P1）へ引き継ぎ、次なる変革構想のインプットとする（第2部第2章 p.51）。',
+          '誤り。評価はプロセスのゴールではなく、次なる変革のスタート地点と捉える必要がある（第2部第2章 p.42）。'
+        ]
+      },
+
+      // ==================== 第3部 価値実現サイクル（C2） 前半 (23-30) ====================
+      {
+        id: 23, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '「仮説・検証型」と「計画・実行型」の適用',
+        text: '中堅サービス業A社は、これまで手掛けてこなかった新規デジタルサービスの立ち上げを計画している。顧客自身も求める機能の正解を明確にできておらず、要求の不確定性が高い。価値実現サイクル（C2）の実務への適用として適切な進め方はどれか。',
+        choices: [
+          '要求と設計を最初に詳細に定義し、設計→開発→テスト→デプロイの一連のプロセスを計画通りに進める。',
+          '仮説をベースに開発・検証の計画を作成し、プロトタイピングや最低限の機能を準備して試運用と検証を短いサイクルで繰り返す。',
+          '顧客から必要な機能を漏れなく引き出すため、十分な時間をかけて調査・ヒアリングを完了させてから開発に着手する。',
+          '当初立てたプロジェクトスケジュールと予算を実行の指針とし、途中で新たな要件が出ても計画変更は行わない。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部 サイクル全体概要 表3.1 p.55-57',
+        exp: '要求の不確定性が高く変化が多い新規ビジネス立ち上げや新しいサービス開発には「仮説・検証型」が向いている。プロトタイピングや最低限の機能を開発し、短いサイクルで実行と検証を繰り返しながら機能や業務運用を確定していく。',
+        choiceExps: [
+          '誤り。「計画・実行型」の特徴であり、要求が明確で先が見通せる基幹業務改革等に向いている（第3部 表3.1 p.55）。',
+          '正解。「仮説・検証型」の進め方として適切である（第3部 表3.1・p.56-57）。',
+          '誤り。新しいサービスでは顧客自身も正解を知らないケースが多く、調査に時間をかけても最初から精緻に計画することは困難とされる（第3部 p.56）。',
+          '誤り。当初計画を指針とし柔軟性が低いのは「計画・実行型」の特徴である。仮説・検証型ではユーザー評価やデータのフィードバックを指針とする（第3部 表3.1 p.55, 57）。'
+        ]
+      },
+      {
+        id: 24, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '「仮説・検証型」と「計画・実行型」の併用',
+        text: '価値実現サイクル（C2）における「仮説・検証型」と「計画・実行型」の使い分けに関する記述として適切なものはどれか。',
+        choices: [
+          '実際のプロジェクトでは「仮説・検証型」と「計画・実行型」を厳格に区別し、1つのプロジェクト内で組み合わせることは避けるべきである。',
+          '「計画・実行型」は、社内の広範囲におよぶ業務改革を伴うシステム導入やバックオフィス業務の効率化など、業務の安定性が重要視されるプロジェクトに適している。',
+          '「仮説・検証型」は、サービスや製品をリリースした時点で終了するため、リリース後の顧客価値の維持・強化には適さない。',
+          '「計画・実行型」は「仮説・検証型」に比べて期間が短く、2週間ごとにサイクルを複数回繰り返すことを前提とする。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部 サイクル全体概要 表3.1 p.55-58',
+        exp: '「計画・実行型」は、社内の広範囲におよぶ業務改革を伴うシステム導入やバックオフィス業務の効率化等、業務の安定性が重要視され大規模に変革を目指すプロジェクトに適している。',
+        choiceExps: [
+          '誤り。実際のプロジェクトでは2つの型を厳格に使い分ける必要はなく、大枠の計画を定義しながら部分的に仮説・検証型を組み合わせることもできる（第3部 p.57-58）。',
+          '正解。「計画・実行型」が適した変革テーマの記述として適切である（第3部 p.57）。',
+          '誤り。仮説・検証型はリリース後もデータを取得しながら改善や機能追加を繰り返すため、顧客価値を維持・強化するにも適している（第3部 p.57）。',
+          '誤り。期間が短く2週間ごとの繰り返しを行うのは「仮説・検証型」であり、計画・実行型は中期〜長期になる（第3部 表3.1・p.55, 57）。'
+        ]
+      },
+      {
+        id: 25, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '価値実現サイクル（C2）のプロセス構成',
+        text: '価値実現サイクル（C2）における提供価値検証プロセス（P6）の検証結果のフィードバック先として、図3.3および本文で示されている3つのプロセスの組合せはどれか。',
+        choices: [
+          '変革・成長プロセス（P1）、デジタル経営戦略プロセス（P2）、デジタル経営実行計画プロセス（P3）',
+          'デジタル経営実行計画プロセス（P3）、IT開発・導入プロセス（P4）、価値提供・運用プロセス（P5）',
+          '変革・成長プロセス（P1）、IT開発・導入プロセス（P4）、価値提供・運用プロセス（P5）',
+          'デジタル経営戦略プロセス（P2）、IT開発・導入プロセス（P4）、価値提供・運用プロセス（P5）'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部 サイクル全体のプロセス 図3.3 p.60-61',
+        exp: '提供価値検証プロセス（P6）の結果からは、Ⓐデジタル経営実行計画プロセス（P3）を見直す場合、ⒷIT開発・導入プロセス（P4）にフィードバックして機能改修等につなげる場合、Ⓒ価値提供・運用プロセス（P5）を改善するサイクルの3つがある。',
+        choiceExps: [
+          '誤り。P1やP2へのフィードバックはP3の実行計画評価を通じて行われる（図3.3 p.60-61、p.71）。',
+          '正解。P6からはP3（Ⓐ）、P4（Ⓑ）、P5（Ⓒ）の3つのプロセスへ直接フィードバックされる（図3.3 p.60-61）。',
+          '誤り。P1はC1のプロセスであり図3.3のP6直接フィードバック先ではない（p.60-61）。',
+          '誤り。P2へのフィードバックはP3経由となる（p.60-61, 71）。'
+        ]
+      },
+      {
+        id: 26, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'デジタル経営実行計画プロセス（P3 タスク2）',
+        text: 'デジタル経営実行計画プロセス（P3）のタスク2「現状業務・システムの調査・分析」における「ユーザー調査」に関する記述として適切なものはどれか。',
+        choices: [
+          'ユーザー調査は、現実にユーザーが困っている問題ではなく、誰も気付いていない全く新しい問題のみを発見することを目的とする。',
+          'ユーザーが社外の顧客であってもヒアリングへの協力は常に十分に得られるため、チームで仮説やペルソナを定義する必要はない。',
+          '顧客は製品やサービスの購入のみが目的ではなく、それらを使って悩みや問題の解決やリスク回避を求めているため、ユーザーが達成したいこと（カスタマー・ジョブ）や行動・感情を把握する。',
+          '同じ商品やサービスであれば、顧客や場面が変わっても捉える価値は常に同一である。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第1章 P3 タスク2 p.64',
+        exp: 'ユーザー調査では現実にユーザーが困っている問題を抽出し、ユーザーが達成したいこと（カスタマー・ジョブ）、行動・感情、達成時の喜び・満足、障害・苦痛、競合の解決状況といった観点で調査・検討を深める。',
+        choiceExps: [
+          '誤り。誰も気付いていない全く新しい問題の発見が目的ではなく、現実にユーザーが困っている問題を抽出する（第3部第1章 p.64）。',
+          '誤り。社外の顧客の場合ヒアリング協力は限定されるため、チームで仮説を立て具体的な顧客像（ペルソナ）を定義して進める（第3部第1章 p.64）。',
+          '正解。ユーザー調査の考え方と観点として適切である（第3部第1章 p.64）。',
+          '誤り。同じ商品やサービスでも顧客及び場面によって捉える価値は異なる（第3部第1章 p.64）。'
+        ]
+      },
+      {
+        id: 27, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'データとITの調査・戦略実現案の検討（P3 タスク3・4）',
+        text: '製造業A社は品質検査の自動化に向け、導入実績のない画像解析技術のPoCを実施した上で、複数の戦略実現案を比較検討し優先度の高い1案を採用した。P3のタスク3・4の留意点に照らして、A社が取るべき適切な対応はどれか。',
+        choices: [
+          'PoCは製品の試用が目的であるため、検証ポイントや判断基準は事前に定めず、結果を見てから評価基準を決める。',
+          'PoCでは技術面の精度のみを評価し、運用面で見つかった課題は後の運用プロセスまで検討しない。',
+          '検討の結果として今回不採用となった施策についても、今後の追加実行や似た別課題への活用に備えて検討過程と結果を記録に残しておく。',
+          '他社が採用している最新のクラウドサービスであれば、自社の成熟度や経営リソースに関わらず最優先で採用する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第1章 P3 タスク3・4 p.65-66',
+        exp: 'タスク4の留意点では、優先度の高い施策を実行するだけで全ての課題が解決されることは稀であり、不採用となった施策を追加実行したり似た別課題に活用する場面が出てくるため、不採用施策も含め検討過程と結果を記録に残しておくことが重要とされている。',
+        choiceExps: [
+          '誤り。PoCは単なる試用とならないよう、事前に目的と検証ポイント、判断基準を定義しておくことが重要である（第3部第1章 p.65 留意点）。',
+          '誤り。PoCでは技術面だけでなく運用面の課題も含め総合的に評価し適用可否を判断する（第3部第1章 p.65）。',
+          '正解。不採用施策の記録保存の重要性に合致する（第3部第1章 p.66 留意点）。',
+          '誤り。魅力的な最新技術であっても業務適用には成熟度やリソースが必要なため、自社の経営リソースで実現できる施策を採用する（第3部第1章 p.66 留意点）。'
+        ]
+      },
+      {
+        id: 28, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '業務プロセスとIT導入方針の決定（P3 タスク5）',
+        text: 'デジタル経営実行計画プロセス（P3）のタスク5「業務プロセスとIT導入方針の決定」において、「競争領域として独自システム開発が必要な業務領域」の例として挙げられているものはどれか。',
+        choices: [
+          '勤怠労務管理および給与計算の処理',
+          '法令や業法等に基づく会計仕訳・決算の一連の処理',
+          '独自の製品製法の製造工程をモニタリングし、制御・管理するためのシステム',
+          '社外との取引情報を扱う一般的な受発注処理および請求・入金管理'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第1章 P3 タスク5 p.67',
+        exp: '「競争領域として独自システム開発が必要な業務領域」の例として、顧客との対面接客時に自社製品・サービスを提案するシステムや、独自の製品製法の製造工程をモニタリングし制御・管理するためのシステムが挙げられている。',
+        choiceExps: [
+          '誤り。「業務として他社または同業界内で共通の業務領域」の例である（第3部第1章 p.67）。',
+          '誤り。「他社または同業界内で共通の業務領域」の例である（第3部第1章 p.67）。',
+          '正解。競争力の強化につながる自社専用システム（競争領域）の例である（第3部第1章 p.67）。',
+          '誤り。「他社または同業界内で共通の業務領域」の例である（第3部第1章 p.67）。'
+        ]
+      },
+      {
+        id: 29, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '評価指標の設計（P3 タスク6）',
+        text: 'デジタル経営実行計画プロセス（P3）のタスク6「評価指標の設計」において、評価方法を設計する際に注意すべき点として挙げられている「先行指標であること」の説明はどれか。',
+        choices: [
+          '恣意性を排除するために定性的な情報ではなく定量データを取得し指標とする。',
+          '過去や他社との比較や、異なる期間・ボリュームでも比率等を使って比較できるようにする。',
+          '売上高等の結果を評価する遅行指標だけでなく、営業担当者の訪問回数や訪問会社数のように次の結果を予測しアクションにつなげられる指標とする。',
+          'モニタリング対象をできる限り多く広げ、すべての業務データを網羅的に指標化する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第1章 P3 タスク6 p.68',
+        exp: '売上高等の事業活動の結果は「遅行指標」であり次のアクションに結びつけづらい。そのため、営業担当者の訪問回数や訪問会社数のように次の結果を予測できる「先行指標」が必要になる。',
+        choiceExps: [
+          '誤り。「定量指標であること」の説明である（第3部第1章 p.68）。',
+          '誤り。「比較可能であること」の説明である（第3部第1章 p.68）。',
+          '正解。「先行指標であること」の説明である（第3部第1章 p.68）。',
+          '誤り。重要な指標は事業のフェーズや目的に応じて選定し、対象を広げすぎないことが重要とされている（第3部第1章 p.68）。'
+        ]
+      },
+      {
+        id: 30, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'IT資源調達計画（P3 タスク7）',
+        text: '中堅企業A社は、経費精算および勤怠管理という共通の一般業務について、無償トライアル期間が用意されているクラウドサービスの導入を検討している。P3タスク7「IT資源調達計画」に基づく評価・選定の進め方として適切なものはどれか。',
+        choices: [
+          '事前に評価基準（要件）を決めておいた上で、パイロットでの試行・導入を行い、その要件を満たせるかどうかを検証して選定する。',
+          '事前に評価基準は決めず、各クラウドサービスが備えている機能の多さだけを比較して最も多機能な製品を選定する。',
+          '共通の一般業務であってもクラウドサービスの試行は避け、必ず詳細な調達要件定義書とRFPを作成して複数社から提案を受ける。',
+          'ITソリューションの評価・選定はデジタル経営推進者のみで行い、開発リーダーや運用リーダーは導入後に関与させる。'
+        ],
+        answer: 1,
+        ref: 'PGL Ver.4.0 第3部第1章 P3 タスク7 p.69-70',
+        exp: '共通の一般業務（経費精算や勤怠管理等）におけるクラウドサービス等はパイロットでの試行・導入による評価が確実性が高い。ただし、製品が持つ機能で評価するのではなく、事前に評価基準（要件）を決めておき要件を満たせるかを検証する必要がある。',
+        choiceExps: [
+          '正解。PoCやサービス試行による検証・評価の適切な進め方である（第3部第1章 p.70）。',
+          '誤り。サービスや製品がもっている機能で評価するのではなく、事前に評価基準（要件）を決めて検証する必要がある（第3部第1章 p.70）。',
+          '誤り。共通の一般業務のクラウドサービス等では、パイロットでの試行・導入による評価が確実性が高いとされている（第3部第1章 p.70）。',
+          '誤り。開発リーダーや運用リーダーを巻き込み、共同でITソリューションの調査や評価・選定を実施する（第3部第1章 p.69-70 留意点）。'
+        ]
+      },
+      // ==================== 第3部 価値実現サイクル（C2） 後半 (31-42) ====================
+      {
+        id: 31, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '開発・導入計画の作成と実行計画評価（P3 タスク8・9）',
+        text: 'デジタル経営実行計画プロセス（P3）のタスク9「実行計画評価」において、デジタル経営戦略プロセス（P2）へフィードバックすべき内容として重視されるものはどれか。',
+        choices: [
+          'システム開発中の個別のプログラム修正履歴',
+          '実行した結果として明らかになった、顧客が求めている価値や競争上のポジショニングなど、P2で見直さないと価値実現が難しい課題',
+          'サーバーやネットワーク機器のセキュリティパッチ適用ログ',
+          'テスト工程で発見された軽微な画面レイアウトの不具合一覧'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第1章 P3 タスク9 p.71',
+        exp: 'タスク9「実行計画評価」では、提供価値検証プロセス（P6）での検証結果を受け、実行計画の見直し内容を特定するとともに、顧客が求めている価値や競争上のポジショニングなど、デジタル経営戦略プロセス（P2）で見直さないと価値実現が難しい課題をP2へ報告することが重要である。',
+        choiceExps: [
+          '誤り。開発プロセスの実行記録や変更管理履歴はP4-1タスク3の成果物である（p.77, 125）。',
+          '正解。タスク9「実行計画評価」におけるP2へのフィードバック内容として適切である（第3部第1章 p.71）。',
+          '誤り。アップデートとセキュリティパッチ適用ログはP5-2タスク3の成果物である（p.87, 126）。',
+          '誤り。テストレポートはP4-1タスク4の成果物であり、P2へ報告すべき戦略レベルの課題ではない（p.78, 125）。'
+        ]
+      },
+      {
+        id: 32, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '要件の確認と開発・調達の準備（P4-1 タスク1）',
+        text: 'IT開発アクティビティ（P4-1）のタスク1「要件の確認と開発・調達の準備」に関する記述として適切なものはどれか。',
+        choices: [
+          '開発体制の構築においては、少数の熟練者に業務を集中させることで属人性を高め、文書化を最小限に抑える。',
+          '運用リーダーはシステムの運用・メンテナンスの実務経験を基に、運用上の課題や要件への影響を把握し、開発リーダーと連携・協力・支援を行う。',
+          '開発・調達計画のスケジュールやコスト計画には余裕やバッファーを持たせず、最短・最小のギリギリで設定する。',
+          '調達要件では機能要件と納期のみを定義し、セキュリティ要件や移行方法、アフターフォロー要件は契約後に検討する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第2章 P4-1 タスク1 p.73-74',
+        exp: 'P4-1タスク1では、運用リーダーがシステムの運用・メンテナンスに関する実務経験を基に、運用上の課題や要件への影響を把握し、開発リーダーとの連携・協力・支援を行う。またテスト等にも参加し開発上の課題へフィードバックする。',
+        choiceExps: [
+          '誤り。チームで取り組むことや文書化を進めることにより「属人性を排除すること」が安定した開発・導入・運用につながる（第3部第2章 p.74）。',
+          '正解。タスク1における運用リーダーの役割として適切である（第3部第2章 p.73-74）。',
+          '誤り。想定外の事象に備え、余裕を持ったスケジュール化、予備人材確保、バッファーをもたせたコスト計画、予備調達先確保等の予防策を事前に検討する（第3部第2章 p.74 留意点）。',
+          '誤り。調達要件には機能要件、技術的要件、運用要件、品質要件、セキュリティ／リスクマネジメント要件、既存システム接続、移行方法、アフターフォロー要件、予算、納期等を含め必要性を明確にする（第3部第2章 p.74 留意点）。'
+        ]
+      },
+      {
+        id: 33, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '調達実施（P4-1 タスク2）',
+        text: 'IT開発アクティビティ（P4-1）のタスク2「調達実施」において、RFP発行から契約締結までの進め方として適切なものはどれか。',
+        choices: [
+          'RFPの発行や契約先の決定、契約締結は開発リーダーの単独判断で行い、経営者やステアリングコミッティの承認は不要である。',
+          '提案依頼対象者に対する説明会は必ず全員集合方式とし、個別説明方式は認められない。',
+          'ITサービスレベルについてはSLAとして文書化し、契約の一部に組み込むことが望ましく、調達実績の情報も次の開発・調達のために蓄積する。',
+          'RFPには企業の営業秘密が含まれる場合であっても、外部サービス開発・提供者との秘密保持契約書（NDA）は契約締結後に取り交わす。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第2章 P4-1 タスク2 p.75-76',
+        exp: 'P4-1タスク2の留意点では、ITサービスレベルはSLAとして文書化し契約の一部に組み込むことが望ましく、契約金額・人件費単価・品質・評価等の調達実績も情報として蓄積しておくことが望ましいとされている。',
+        choiceExps: [
+          '誤り。RFP発行、選定結果の確定、契約締結はいずれも経営者あるいはあらかじめ定められたステアリングコミッティの承認を得た上で行う（第3部第2章 p.75-76）。',
+          '誤り。説明会の開催方式には個別説明方式と全員を集めての説明会方式の両方がある（ただし開示情報は全員に平等に伝える）（第3部第2章 p.75）。',
+          '正解。SLAの文書化・契約組み込みおよび調達実績の蓄積に関する記述として適切である（第3部第2章 p.76 留意点）。',
+          '誤り。RFP発行に「先立ち」秘密保持契約書（NDA）を取り交わすことがある（第3部第2章 p.75）。'
+        ]
+      },
+      {
+        id: 34, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '開発による要件の実現とテスト（P4-1 タスク3・4）',
+        text: 'A社は価値実現サイクル（C2）を反復しながら業務アプリケーションを開発している。開発メンバーから「当初計画にはないが便利そうな機能をついでに追加したい」という提案があり、またテスト工程では「テスト項目に合格すること自体」が目的化しつつある。開発リーダーが採るべき対応として適切なものはどれか。',
+        choices: [
+          '便利そうな機能であれば計画全体への影響を確認せず直ちに実装し、テスト合格率100%の達成のみを最終目標とする。',
+          '最小限の範囲で動くプロダクトを意識し、新機能の追加は必要性・優先度・開発計画全体への影響を吟味した上で判断するとともに、テストは価値提供の要件が正しく実装されていることを検証する本質的目的を意識して行う。',
+          'サイクル反復の高速化のため、プログラムコードの履歴管理やテスト自動化は導入せず、毎回手動で全機能を検証する。',
+          '開発中に不足している機能や顧客満足につながる新たな価値に気付いても、提供価値検証プロセス（P6）へは共有せず開発チーム内で留める。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第2章 P4-1 タスク3・4 p.77-78',
+        exp: 'タスク3の留意点では「最小限の範囲で動くプロダクト」を意識し、安易な機能追加はリスクとなるため必要性・優先度・計画全体への影響を吟味するとされている。またタスク4では、テスト合格自体ではなく価値提供の要件が正しく実装されていることの検証が本質的目的とされている。',
+        choiceExps: [
+          '誤り。「便利そうだから」と安易に機能追加すると操作の煩雑化や不具合発生のリスクがあり、テストも合格自体が目的ではない（第3部第2章 p.77）。',
+          '正解。タスク3・4の本質的考え方および留意点に合致する（第3部第2章 p.77）。',
+          '誤り。サイクル反復に耐えるため、テスト自動化、テスト駆動開発（TDD）、リポジトリ管理システムによる履歴管理や自動統合の活用が推奨される（第3部第2章 p.77）。',
+          '誤り。開発中に不足機能や新たな価値に気付いた場合は、提供価値検証プロセス（P6）へ共有する（第3部第2章 p.77）。'
+        ]
+      },
+      {
+        id: 35, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'IT資源配備・展開準備（P4-2 タスク1）',
+        text: 'B社は開発・調達を終えた新システムの本番環境への移行準備を進めている。開発リーダーがIT導入アクティビティ（P4-2）のタスク1「IT資源配備・展開準備」で留意すべき対応として最も適切なものはどれか。',
+        choices: [
+          '検証環境やステージング環境では各機能の動作のみ確認すれば十分であり、セキュリティやパフォーマンス、可用性の検証は本番稼働後に実施する。',
+          'デジタル経営推進者等のレビュー・承認を経て検証環境やステージング環境へ配備し、機能動作に加えてセキュリティ・パフォーマンス・可用性も検証した上で、本番移行失敗時の代替策や復旧手順・バックアップ方法を準備しておく。',
+          '配備・展開作業は毎回必ず手作業で実施し、自動化は検討しない。',
+          '利用規約やセキュリティポリシーの準備は、本番環境への移行完了後に利用者の様子を見ながら作成する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第2章 P4-2 タスク1 p.78-79',
+        exp: 'P4-2タスク1では、デジタル経営推進者等のレビュー・承認を経て検証・ステージング環境へ配備し、機能だけでなくセキュリティ・パフォーマンス・可用性の側面も検証する。また本番移行時のトラブルに備え、移行手順・バックアップ方法・代替策・復旧手順を準備しておく。',
+        choiceExps: [
+          '誤り。機能動作だけでなく、セキュリティ、パフォーマンス、可用性等の側面においても検証を行いリスクを最小限に抑える必要がある（第3部第2章 p.79 留意点）。',
+          '正解。P4-2タスク1および留意点の内容に合致する（第3部第2章 p.78-79）。',
+          '誤り。効率化やミスの低減、サイクルの高速反復のために配備・展開の自動化についても検討する（第3部第2章 p.79）。',
+          '誤り。IT資源の利用に際しての利用規約やセキュリティポリシー等の準備も配備・展開準備の段階で行う（第3部第2章 p.79）。'
+        ]
+      },
+      {
+        id: 36, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'ITシステム導入・利活用開始（P4-2 タスク2）',
+        text: 'IT導入アクティビティ（P4-2）のタスク2「ITシステム導入・利活用開始」において、開発リーダーがITサービス利活用開始の判断結果を報告し、承認を受ける相手は誰か。',
+        choices: [
+          '外部のサービス開発・提供者',
+          'システム監査人',
+          '経営者やデジタル経営推進者',
+          'エンドユーザー（顧客）'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第2章 P4-2 タスク2 p.80',
+        exp: '開発リーダーは、運用リーダー等の必要なステークホルダーからの評価も含めて総合的にITサービス利活用開始を判断し、判断結果について経営者やデジタル経営推進者に報告し、ITサービス利活用開始の承認を受けた上で価値提供・運用プロセス（P5）へ引き継ぐ。',
+        choiceExps: [
+          '誤り。外部サービス開発・提供者は調達先であり、利活用開始の承認者ではない（第3部第2章 p.80）。',
+          '誤り。システム監査人はP5-2タスク4で独立した立場から監査を行う役割である（第3部第3章 p.89）。',
+          '正解。経営者やデジタル経営推進者に報告し承認を受ける（第3部第2章 p.80）。',
+          '誤り。承認を行うのは経営者やデジタル経営推進者である（第3部第2章 p.80）。'
+        ]
+      },
+      {
+        id: 37, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'IT利活用による価値の提供（P5-1 タスク1・2）',
+        text: '価値提供・運用プロセス（P5）のIT利活用による価値の提供アクティビティ（P5-1）に関する記述として適切なものはどれか。',
+        choices: [
+          '業務の流れの構築にあたってはシステム側の都合を最優先し、カスタマージャーニーやカスタマーエクスペリエンスの考え方は用いない。',
+          '外部委託先に業務を委託する場合、デジタル経営推進者は業務が顧客にもたらす価値の意味や水準、品質等を明確にして要件化し、SLAの契約を取り交わすことでサービスレベルを担保する。',
+          '業務遂行の中で得たノウハウやナレッジは担当者個人の資産として管理し、組織全体での共有や標準化は行わない。',
+          'P5-1の業務開始準備はシステム運用部門の作業に限定され、営業・マーケティングやサプライチェーン、アフターサポート業務は含まれない。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第3章 P5-1 タスク1・2 p.81-83',
+        exp: '外部委託先に業務を委託する場合においては、デジタル経営推進者は業務が顧客にもたらす価値の意味や水準、品質等を明確にして要件化し、SLAの契約を取り交わすことでサービスレベルが担保されるようにしなければならない。',
+        choiceExps: [
+          '誤り。顧客視点での価値想定においては、カスタマージャーニーやカスタマーエクスペリエンス等の考え方を用いることができる（第3部第3章 p.82）。',
+          '正解。P5-1タスク1の留意点に合致する（第3部第3章 p.82）。',
+          '誤り。ノウハウ・ナレッジを共有することで業務の標準化を進め、組織全体で共有を奨励することで新たな顧客ニーズや改善課題に気付くことができる（第3部第3章 p.83）。',
+          '誤り。営業・マーケティング業務、在庫・生産・出荷等のサプライチェーン業務、アフターサポート業務等も含めて遂行準備や体制作りを行う（第3部第3章 p.81-82）。'
+        ]
+      },
+      {
+        id: 38, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '価値提供状況の情報取得・管理と可視化（P5-1 タスク3・4）',
+        text: 'IT利活用による価値の提供アクティビティ（P5-1）のタスク3・4におけるデータ収集および可視化報告の留意点として適切なものはどれか。',
+        choices: [
+          '評価指標に基づく情報収集は、手作業によるアンケート集計のみとし自動収集は避ける。',
+          '不足している情報や未収集のデータが判明するなど緊急に対処する必要がある場合には、提供価値検証プロセス（P6）に報告を行う。',
+          '価値提供結果の報告書には過去の事実数値のみを記載し、今後の改善展望や次フェーズのアクションプランは含めない。',
+          '報告内容の一貫性を保つため、異なる視点や専門知識を持つ人々の意見は取り入れない。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第3章 P5-1 タスク3・4 p.83-84',
+        exp: 'P5-1タスク3の留意点では、不足している情報や未収集のデータが判明するなど緊急に対処する必要がある場合には「提供価値検証プロセス（P6）」に報告を行うとされている。',
+        choiceExps: [
+          '誤り。集計やレポーティング効率化のため、可能な限り自動的に収集を行いデジタルデータとして蓄積・管理できることが望ましい（第3部第3章 p.83 留意点）。',
+          '正解。不足情報や未収集データ判明時の緊急報告先はP6である（第3部第3章 p.83 留意点）。',
+          '誤り。報告内容には今回の価値提供結果に基づく今後の改善への展望や、次フェーズでのアクションプラン等を組み込むことが望ましい（第3部第3章 p.84 留意点）。',
+          '誤り。異なる視点や専門知識を持つ人々の意見を取り入れることで、よりバランスの取れた報告を行うことができる（第3部第3章 p.84 留意点）。'
+        ]
+      },
+      {
+        id: 39, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'SLMとIT資源・サービスのモニタリング（P5-2 タスク1・2）',
+        text: 'A社は自社業務システムの運用を外部のサービス開発・提供者B社へ全面的にアウトソーシングしている。サービスレベルマネジメント（SLM）およびモニタリングの実施にあたり、A社が採るべき姿勢として適切なものはどれか。',
+        choices: [
+          'ITサービス提供の実態が外部にアウトソーシングされているため、SLM仕組みの構築自体が不要であり、推進責任もすべてB社に移転する。',
+          'ITサービス提供の実態がアウトソーシングされている場合でもSLM仕組みの構築は必須であり、SLM推進の責任は導入企業であるA社にあることを認識し、モニタリングデータは正確性を保つため校正やフィルタリングを行う。',
+          'モニタリングデータは生データを一切加工せずそのまま活用し、偽情報の影響を排除するフィルタリングは行わない。',
+          'サービスレベルの調整（SLM）は運用リーダーが単独で決定し、顧客やステークホルダーとの合意形成や契約締結は省略する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第3章 P5-2 タスク1・2 p.85-86',
+        exp: 'ITサービスの実態が社内外のいずれにあってもSLMの仕組み構築は必須であり、アウトソーシングされている場合でもSLM推進の責任は導入企業にある（p.86）。またモニタリングデータは正確性を保つために適切に校正やフィルタリングを行い偽情報の影響を排除する（p.86）。',
+        choiceExps: [
+          '誤り。アウトソーシングされている場合でもSLM仕組みの構築は必須であり、SLM推進の責任は導入企業にある（第3部第3章 p.86 留意点）。',
+          '正解。SLM推進責任とモニタリングデータの正確性担保の双方に合致する（第3部第3章 p.86 留意点）。',
+          '誤り。モニタリングデータは正確性を保つため適切に校正やフィルタリングを行い、偽情報の影響を排除する必要がある（第3部第3章 p.86 留意点）。',
+          '誤り。SLMでは顧客やステークホルダーと合意形成し、詳細なSLAとして文書化・契約締結を行う（第3部第3章 p.85-86）。'
+        ]
+      },
+      {
+        id: 40, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'ITシステム・サービスの維持管理（P5-2 タスク3）',
+        text: 'C社の基幹サービスにおいて突発的なシステム停止インシデントが発生した。また、復旧後には再発防止に伴うシステム構成変更を予定している。ITサービス運用アクティビティ（P5-2）のタスク3「ITシステム、サービスの維持管理」に基づく適切な対応はどれか。',
+        choices: [
+          'インシデント発生時は、被害拡大を止める暫定処置よりも先に長時間をかけた根本原因の完全究明のみを優先する。',
+          'インシデントへの暫定処置が完了してサービスが復旧すれば、原因究明と再発防止対策は実施しなくてよい。',
+          '定められた手順通りに対応して暫定処置により被害を最小限に抑えた後、原因究明と再発防止対策を実施し、システム変更時には変更内容と影響を詳細にドキュメント化して関係者と共有・合意を得る。',
+          'システム変更やセキュリティパッチの適用は迅速さを最優先とし、連携システムやステークホルダーへの影響確認やドキュメント化は省略する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第3章 P5-2 タスク3 p.87',
+        exp: 'インシデント管理では、有事の際は定められた手順通りに対応し被害を最小限に抑える暫定処置を実施し、完了後に原因究明と再発防止対策を実施する。またシステム変更時は変更内容や影響を詳細にドキュメント化し、連携システムやステークホルダーと透明に共有し必要な合意を得る。',
+        choiceExps: [
+          '誤り。まず適切な手順に従って暫定処置を実施し被害を最小限に抑えることが大切である（第3部第3章 p.87）。',
+          '誤り。暫定処置の完了後、原因究明と再発防止対策の実施も重要である（第3部第3章 p.87）。',
+          '正解。インシデント管理とシステム変更管理の留意点に合致する（第3部第3章 p.87）。',
+          '誤り。変更内容や影響は詳細にドキュメント化し、関係者とのコミュニケーションと合意を得る必要がある（第3部第3章 p.87 留意点）。'
+        ]
+      },
+      {
+        id: 41, part: 'C2', type: '基本問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: 'システム監査の実行（P5-2 タスク4）',
+        text: 'ITサービス運用アクティビティ（P5-2）のタスク4「システム監査の実行」に関する記述として適切なものはどれか。',
+        choices: [
+          'システム監査は価値提供・運用プロセス（P5）が回るたびに必ず毎回実施しなければならない。',
+          'システム監査計画は組織内で標準化されているため、初回か2回目以降かに関わらず毎回まったく同じ計画を使用する。',
+          '内部の活動としてのモニタリングとシステム監査の大きな違いは、監査人がステークホルダーから独立性を確保して客観的に実施する点にある。',
+          'システム監査のオーナーシップは外部の監査法人や監査部門のみが持ち、経営者は関与しない。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第3部第3章 P5-2 タスク4 p.84, 88-89',
+        exp: '監査人はステークホルダーから独立性を確保して監査を実施する必要があり、内部の活動としてのモニタリングと監査の大きな違いは「独立性の確保」にある。',
+        choiceExps: [
+          '誤り。P5において必ずしも毎回システム監査を行わなければならないわけではないが、目的に応じて適切なタイミングで実施すべきである（第3部第3章 p.84）。',
+          '誤り。監査計画は初回か2回目以降か、監査の範囲や目標等により変わるため、毎回目的を明確にして作成する必要がある（第3部第3章 p.88）。',
+          '正解。モニタリングと監査の違いおよび監査人の独立性に関する記述として適切である（第3部第3章 p.89 留意点）。',
+          '誤り。経営者がシステム監査のオーナーシップを持つことで、企業の戦略や組織の方向性と整合性を保つことにつながる（第3部第3章 p.89 留意点）。'
+        ]
+      },
+      {
+        id: 42, part: 'C2', type: '応用問題',
+        chapter: '「価値実現サイクル（C2）」からの問題',
+        topic: '提供価値検証プロセス（P6 タスク4・5）',
+        text: 'A社は提供価値検証プロセス（P6）での検証の結果、次の2つの課題を特定した。\n【課題①】ITサービスの運用手順における自動化不足による作業ミス\n【課題②】法規制の改正により現行サービスメニューやKPI評価基準自体の見直しが必要になったこと\nそれぞれのフィードバック先として適切な組合せはどれか。',
+        choices: [
+          '課題①：IT開発・導入プロセス（P4） ／ 課題②：価値提供・運用プロセス（P5）',
+          '課題①：価値提供・運用プロセス（P5） ／ 課題②：デジタル経営実行計画プロセス（P3）',
+          '課題①：デジタル経営実行計画プロセス（P3） ／ 課題②：IT開発・導入プロセス（P4）',
+          '課題①・課題②ともに：価値提供・運用プロセス（P5）'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第3部第4章 P6 タスク4・5 p.92-93',
+        exp: 'タスク4では、IT開発・導入に関する改善点はP4へ、IT利活用による価値提供やITサービス運用に関連する改善点はP5へフィードバックする。一方タスク5では、法規制変化や技術革新など各プロセスレベルでは改善困難な課題やKPI評価基準自体の見直しをP3へフィードバックする。',
+        choiceExps: [
+          '誤り。運用に関する改善点はP5へ、法規制変化やKPI見直しはP3へフィードバックする（第3部第4章 p.92-93）。',
+          '正解。課題①はタスク4によりP5へ、課題②はタスク5によりP3へフィードバックするのが適切である（第3部第4章 p.92-93）。',
+          '誤り。フィードバック先が逆転している（第3部第4章 p.92-93）。',
+          '誤り。法規制による市場変化や評価基準（KPI）自体の見直しはP5では解決できず、P3へフィードバックする（第3部第4章 p.93）。'
+        ]
+      },
+
+      // ==================== 第4部 デジタル経営共通基盤（CB） (43-56) ====================
+      {
+        id: 43, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'デジタル経営共通基盤のタスク構造',
+        text: 'デジタル経営共通基盤（CB）の各アクティビティが概ね持つ3つのタスク構造（図4.2）の組合せとして適切なものはどれか。',
+        choices: [
+          '①全体方式・ルールの設定、②プロセスへの実装、③実行状況把握',
+          '①変革認識、②デジタル経営戦略策定、③提供価値検証',
+          '①予備調査、②本調査、③フォローアップ',
+          '①暗黙知の獲得、②形式知化、③内面化'
+        ],
+        answer: 1,
+        ref: 'PGL Ver.4.0 第4部 デジタル経営共通基盤留意事項 図4.2 p.98-99',
+        exp: 'デジタル経営共通基盤の各アクティビティは概ね「①全体方式・ルールの設定」「②プロセスへの実装」「③実行状況把握」の3つのタスク構造を持ち、①〜③を繰り返すことで各アクティビティの成熟度を上げていく。',
+        choiceExps: [
+          '正解。図4.2「デジタル経営共通基盤の各アクティビティのタスク構造」そのものである（第4部 p.98-99）。',
+          '誤り。C1・C2を構成するプロセス／アクティビティの名称である（第1部 p.15）。',
+          '誤り。システム監査（P5-2タスク4）の実施手順の一部である（第3部第3章 p.88）。',
+          '誤り。組織学習（CB-5タスク2）における知の創造と応用のプロセスの一部である（第4部第5章 p.119-121）。'
+        ]
+      },
+      {
+        id: 44, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'サイクルマネジメント（CB-1）',
+        text: 'サイクルマネジメント（CB-1）の実行において、「サイクルマネジメント」と「プロジェクトマネジメント」の間で行われるマネジメントのうち、「多くの組織的イニシャティブ（プログラム、プロジェクト、その他の活動）を継続的に評価する必要があるマネジメント」はどれか。',
+        choices: [
+          'サイクルマネジメント',
+          'ポートフォリオマネジメント',
+          'プログラムマネジメント',
+          'プロジェクトマネジメント'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第1章 CB-1 概要・タスク2 p.100-101',
+        exp: 'CB-1タスク2では、「多くの組織的イニシャティブ（プログラム、プロジェクト、その他の活動）を継続的に評価する必要がある『ポートフォリオマネジメント』」と、「『ポートフォリオ』を見据えプロジェクトの全体管理により価値実現を行う『プログラムマネジメント』」が示されている。',
+        choiceExps: [
+          '誤り。適用すべきプロセスとフローを最適化し、デジタル経営の効率と効果を最大化する包括的・構造的アプローチである（第4部第1章 p.100）。',
+          '正解。多くの組織的イニシャティブを継続的に評価する「ポートフォリオマネジメント」の説明である（第4部第1章 p.101）。',
+          '誤り。ポートフォリオを見据えプロジェクトの全体管理により価値実現を行うのが「プログラムマネジメント」である（第4部第1章 p.101）。',
+          '誤り。決められた期間内に特定の結果を達成することに重点を置くのが「プロジェクトマネジメント」である（第4部第1章 p.100）。'
+        ]
+      },
+      {
+        id: 45, part: 'CB', type: '応用問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'サイクルマネジメントのプロセス実行・改善（CB-1 タスク2〜4）',
+        text: 'A社は価値実現サイクル（C2）を「よどみのない」サイクルとして運用するため、サイクルマネジメント（CB-1）に取り組んでいる。タスク2〜4に基づく推進方法として適切なものはどれか。',
+        choices: [
+          'プロセスの実行主体はすべてサイクルマネジメント責任者とし、各プロセスの責任者は実行に関与させない。',
+          '「よどみのない」サイクルの実現ではテクノロジーのみを計画対象とし、人材や構造、文化的な問題は対象外とする。',
+          '各プロセスの実行主体は各プロセスの責任者とし、サイクルマネジメント責任者は実行状況を把握して問題発生時に適切な支援を行うとともに、入力・活動・出力の全体の流れを分析してプロセス改善策を立案する。',
+          '一度文書化したプロセスは長期的に一切変更せず、柔軟な組み合わせの変更は禁止する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第4部第1章 CB-1 タスク2〜4 p.101-102',
+        exp: 'タスク3では、実行の主体は各プロセスの責任者であり、サイクルマネジメントの責任者は実行状況を把握し問題発生時に適切な支援を行う。タスク4では全体の流れを分析し、必要に応じプロセスの柔軟な変更を含む改善策を立案する。',
+        choiceExps: [
+          '誤り。実行の主体は各プロセスの責任者である（第4部第1章 p.101）。',
+          '誤り。「よどみのない」サイクルでは、人材、プロセス、テクノロジー、構造、及び文化的な問題の全てを全体的なサイクルに統合することが不可欠である（第4部第1章 p.101）。',
+          '正解。タスク3「プロセス実行」とタスク4「プロセス改善」の内容に合致する（第4部第1章 p.101-102）。',
+          '誤り。タスク4では必要に応じプロセスの柔軟な変更による適切な組み合わせの決定も含めて改善策を立案する（第4部第1章 p.102）。'
+        ]
+      },
+      {
+        id: 46, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'コミュニケーションの概要（CB-2）',
+        text: 'コミュニケーション（CB-2）において、ステークホルダー間の良好なコミュニケーション環境を構築しアジリティと信頼性を高めるために必要な2つのスキルとして挙げられている組合せはどれか。',
+        choices: [
+          'プレゼンテーション・スキルと交渉スキル',
+          '傾聴力とファシリテーション・スキル',
+          'プログラミング・スキルとデータ分析スキル',
+          '監査スキルとリスク評価スキル'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第2章 CB-2 概要 p.103-104',
+        exp: 'コミュニケーションをインタラクション・プロセスと認識した配慮により相互の信頼感を醸成するために必要なスキルとして、「傾聴力」と「ファシリテーション・スキル」の2つが挙げられている。',
+        choiceExps: [
+          '誤り。CB-2概要で挙げられている2つのスキルではない（第4部第2章 p.103-104）。',
+          '正解。傾聴力（相手の話から新たなアイディアや課題を発見し信頼関係を築く）とファシリテーション・スキル（会議を円滑に進行し納得感のある合意形成を促す）である（第4部第2章 p.103-104）。',
+          '誤り。CB-2概要の記載とは異なる（第4部第2章 p.103-104）。',
+          '誤り。CB-2概要の記載とは異なる（第4部第2章 p.103-104）。'
+        ]
+      },
+      {
+        id: 47, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'コミュニケーションの4象限（CB-2 タスク3）',
+        text: 'コミュニケーション（CB-2）の「図4.2.1 コミュニケーションの4象限」において、「高頻度」かつ「高密度」の領域に位置づけられ、「強いコミュニケーションプロセスの成立」とされるものはどれか。',
+        choices: [
+          '伝達',
+          '会話',
+          'ダイアローグ',
+          'エンゲージメント'
+        ],
+        answer: 4,
+        ref: 'PGL Ver.4.0 第4部第2章 CB-2 タスク3 図4.2.1 p.105-106',
+        exp: '図4.2.1「コミュニケーションの4象限」では、縦軸を低頻度〜高頻度、横軸を低密度〜高密度としたとき、高頻度×高密度の右上の領域が「エンゲージメント（強いコミュニケーションプロセスの成立）」となっている。',
+        choiceExps: [
+          '誤り。「伝達」は低頻度×低密度（左下）に位置する（図4.2.1 p.106）。',
+          '誤り。「会話」は低頻度の中央（下中央）に位置する（図4.2.1 p.106）。',
+          '誤り。「ダイアローグ」は低頻度×高密度（右下）に位置する（図4.2.1 p.106）。',
+          '正解。「エンゲージメント」が高頻度×高密度（右上）で強いコミュニケーションプロセスの成立とされる（図4.2.1 p.106）。'
+        ]
+      },
+      {
+        id: 48, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: '役割と責任の明確化（CB-2 タスク3 留意点）',
+        text: 'コミュニケーション（CB-2）において、ステークホルダーの役割と責任を明確化する「目的」として適切な組合せはどれか。',
+        subitems: [
+          'a. コミュニケーションの円滑化',
+          'b. 意思決定の効率化',
+          'c. 業務効率の向上',
+          'd. トラブルの防止'
+        ],
+        choices: [
+          'a，b，c',
+          'a，b，d',
+          'a，c，d',
+          'b，c，d'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第2章 CB-2 タスク3 留意点 p.106-107',
+        exp: '役割と責任を明確化する「目的」は、a.コミュニケーションの円滑化、b.意思決定の効率化、c.トラブルの防止の3つである。一方「業務効率の向上」「コンプライアンスの強化」「信頼関係の構築」の3つは「効果」として区別されている。',
+        choiceExps: [
+          '誤り。c「業務効率の向上」は目的ではなく「効果」に分類される（第4部第2章 p.107）。',
+          '正解。a、b、dの3つが役割と責任を明確化する「目的」である（第4部第2章 p.106）。',
+          '誤り。cは「効果」であり、目的のbが含まれていない（第4部第2章 p.106-107）。',
+          '誤り。cは「効果」であり、目的のaが含まれていない（第4部第2章 p.106-107）。'
+        ]
+      },
+      {
+        id: 49, part: 'CB', type: '応用問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: '問題への迅速な対処（CB-2 タスク6）',
+        text: 'A社の変革プロジェクトにおいて、業務部門とシステム部門のメンバー間で仕様の解釈をめぐる意見の相違が生じ、不信感が広がりつつある。CB-2タスク6「問題に迅速に対処する」の考え方に基づき、採るべき対応として最も適切なものはどれか。',
+        choices: [
+          '意見の相違は時間が経てば自然解消するため、次の定例会まで特段の対処を行わず静観する。',
+          '問題が拡大するのを防ぐため関係のメンテナンスを速やかに実施し、期待の明確化や追加支援の提供、必要に応じたコミュニケーション計画の修正を行うとともに、選択肢の長所と短所を評価してコンセンサスを得る。',
+          'コミュニケーション計画書は初期に承認されたものであるため一切修正せず、多数決のみで強制的に方針を決定する。',
+          '対立する一方の部門メンバーをミーティングから除外し、残りのメンバーだけで合意形成を進める。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第2章 CB-2 タスク6 p.108',
+        exp: 'タスク6では、メンバー間の意見の相違が発生した場合は問題拡大を防ぐため関係のメンテナンス（期待の明確化、追加支援の提供、必要に応じたコミュニケーション計画の修正）を速やかに実施する。また意思決定では考えられる選択肢について話し合い、長所・短所を評価しコンセンサスを得る。',
+        choiceExps: [
+          '誤り。問題が拡大するのを防ぐため「速やかに」関係のメンテナンスを実施する必要がある（第4部第2章 p.108）。',
+          '正解。タスク6「問題に迅速に対処する」の内容に合致する（第4部第2章 p.108）。',
+          '誤り。必要に応じてコミュニケーション計画を修正することを含み、各選択肢の長所・短所を評価してコンセンサスを得ることが必要である（第4部第2章 p.108）。',
+          '誤り。適切なコミュニケーションにはステークホルダーの相互信頼感が不可欠であり、一方を除外するのではなく全員が同じ方向を向いて合意形成すべきである（第4部第2章 p.108）。'
+        ]
+      },
+      {
+        id: 50, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'パフォーマンスのモニタリング（CB-3 タスク2）',
+        text: 'モニタリング＆コントロール（CB-3）のタスク2における3種類のモニタリングのうち、「日常のプロセスの中で実施され、業務システムの中にモニタリング＆コントロールの機能や必要データが定義されることが要請される活動」はどれか。',
+        choices: [
+          '継続的なモニタリング＆コントロール',
+          '定期的なモニタリング＆コントロール',
+          '独立モニタリング',
+          '外部システム監査'
+        ],
+        answer: 1,
+        ref: 'PGL Ver.4.0 第4部第3章 CB-3 タスク2 p.110-111',
+        exp: '「継続的なモニタリング＆コントロール」は日常のプロセスの中で実施される活動であり、担当者や管理者自らがリスクを認識し、業務システムの中にモニタリング＆コントロールの機能や必要データが定義される確固たる仕組みづくりが要請される。',
+        choiceExps: [
+          '正解。「継続的なモニタリング＆コントロール」の説明である（第4部第3章 p.110）。',
+          '誤り。継続的モニタリングでカバー困難な「ビジネス環境の変化やシステムの複雑性、セキュリティ対策」等の変化を補完するのが「定期的なモニタリング＆コントロール」である（第4部第3章 p.110-111）。',
+          '誤り。第三者機関による監査や法令・規制遵守、内部統制改善など特定の目的や対象を集中的に評価するのが「独立モニタリング」である（第4部第3章 p.111）。',
+          '誤り。P5-2タスク4のシステム監査の区分である（第3部第3章 p.88）。'
+        ]
+      },
+      {
+        id: 51, part: 'CB', type: '応用問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'パフォーマンスデータの分析・評価（CB-3 タスク3）',
+        text: 'B社はモニタリング＆コントロール（CB-3）で収集したパフォーマンスデータを用いて目標と実績の差異分析を行う計画を立てている。タスク3「パフォーマンスデータの分析・評価」の観点から適切な進め方はどれか。',
+        choices: [
+          'リアルタイム性を確保するため、データ収集・蓄積のメカニズムをデジタル利活用により業務システムの中に組み込み（ビルトイン）、業務処理が意図通り実施されたことを確かめる「証拠の特定」を含めた評価計画を作成する。',
+          'データの鮮度や集計方法の合理性は確認せず、収集できた数値だけで差異分析を行う。',
+          '業務処理が意図通り行われたかの証拠の特定は監査時のみ行えばよく、差異分析の評価計画には含めない。',
+          '特定された事象が顕在化事象か潜在化事象かを問わず、すべての対象を優先順位付けせず一律に対応する。'
+        ],
+        answer: 1,
+        ref: 'PGL Ver.4.0 第4部第3章 CB-3 タスク3 p.111-112',
+        exp: 'タスク3では、リアルタイムなモニタリングのため業務システムの中にデータ収集・蓄積メカニズムを組み込む（ビルトイン）ことが肝要とされ、また証拠の特定を誤ると差異分析の結果が意味をなさなくなるため、証拠の特定を含めた評価計画を作成する必要がある。',
+        choiceExps: [
+          '正解。状況把握（ビルトイン）と証拠の特定・評価計画作成の双方に合致する（第4部第3章 p.111）。',
+          '誤り。信頼できる情報源の確保、データの鮮度維持、記録・集計方法の合理性の担保が求められる（第4部第3章 p.111）。',
+          '誤り。目標と実績の差異分析を行うためには、証拠の特定を含めた具体的な評価計画を作成する必要がある（第4部第3章 p.111）。',
+          '誤り。特定された事象が収益機会かリスクか、顕在化か潜在化か等を洞察し、リスクの度合いに応じた優先順位付けをする必要がある（第4部第3章 p.112）。'
+        ]
+      },
+      {
+        id: 52, part: 'CB', type: '応用問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: '結果の評価とサイクルの成長確認（CB-3 タスク5）',
+        text: 'C社ではパフォーマンスデータの差異分析を経て是正処置を実施し、経営者への報告書を作成している。CB-3タスク5「結果の評価とサイクルの成長を確認する」に基づく報告のあり方として適切なものはどれか。',
+        choices: [
+          'リスクに対する対応策・防止策の報告は、緊急性が高いリスクであっても必ず四半期ごとの定例報告会まで待つ。',
+          '報告書の専門性を高めるため、IT専門用語を多用した文章中心の資料とし、図表の使用は控える。',
+          'しかるべき意思決定者（経営者等）に対して適時（リスクによっては即時）に報告し、専門用語を極力避け図表等を活用して分かりやすさに努め、公正・中立の立場で客観的な報告を行う。',
+          '是正処置を実施した後は、追加データの収集や是正処置の有効性分析を行わずにプロセスを完了する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第4部第3章 CB-3 タスク5 p.112',
+        exp: 'タスク5では、リスクに対する対応策・防止策の立案及び報告は意思決定者に対し適時（リスクによっては即時）に行い、報告書作成では専門用語を極力避け図表等を活用して分かりやすさに努め、公正・中立の立場で客観的な報告を行うとされている。',
+        choiceExps: [
+          '誤り。適時、リスクによっては「即時」に報告を行う必要がある（第4部第3章 p.112）。',
+          '誤り。専門用語を極力避け、図表等を活用して分かりやすさに努めることが求められる（第4部第3章 p.112）。',
+          '正解。タスク5の報告のタイミングと作成方針に合致する（第4部第3章 p.112）。',
+          '誤り。結果の評価には、追加データの収集、実施した是正処置の有効性の分析、必要に応じたさらなる調整や経営の変革認識へのインプットが含まれる（第4部第3章 p.112）。'
+        ]
+      },
+      {
+        id: 53, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'セキュリティの進め方と影響分析・評価（CB-4 概要・タスク1・2）',
+        text: 'セキュリティ（CB-4）の取り組み方に関する記述として適切なものはどれか。',
+        choices: [
+          'セキュリティの確保は開発リーダーと運用リーダーのみの責任であり、一般の従業員は関与する必要がない。',
+          'セキュリティの各タスクは必ずタスク1からタスク6まで順番通りに1回だけ実施し、順序の変動や反復は行わない。',
+          'ITシステムの更改をしていない場合であっても、新たな攻撃手法や技術の出現に備え、システムの特性や重要度に応じて定期的に脆弱性を調査することが望ましい。',
+          '影響分析・評価においては、発見された全ての脅威や脆弱性に対して優先順位を付けず同じレベルの対策を実施する。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 第4部第4章 CB-4 概要・タスク1・2 p.113-114',
+        exp: '世の中の変化により新たな攻撃手法や技術が生まれることで脆弱性が発見される場合もあるため、リリース時やシステム更改時だけでなく、更改をしていない場合でもシステムの特性や重要度に応じて定期的に脆弱性を調査することが望ましい。',
+        choiceExps: [
+          '誤り。特定の役割や部門だけでなく企業全体で取り組むべき課題であり、従業員全体がセキュリティ意識を持ち取り組むことが求められる（第4部第4章 p.113）。',
+          '誤り。必ずしもタスク1から順に実施する必要はなく状況に応じて選択するが、全てのタスクを網羅的かつ継続的に反復して実施することが重要である（第4部第4章 p.113）。',
+          '正解。タスク1「脅威・脆弱性の収集・把握」の記述として適切である（第4部第4章 p.114）。',
+          '誤り。全てに同じレベルの対策を行うのではなく、発生確率や影響を分析して優先度の高いものから順に対処することで限られたリソースを最適に活用する（第4部第4章 p.114）。'
+        ]
+      },
+      {
+        id: 54, part: 'CB', type: '応用問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'セキュリティレベル・指標の策定と実装（CB-4 タスク3・4）',
+        text: 'A社は顧客向けWebサービスのセキュリティ強化を検討している。情報システム部門からは「あらゆるリスクをゼロにするため最も厳格なアクセス制限を導入すべき」との意見が出たが、事業部門からは「手続きが煩雑になり顧客への価値提供機会を逸する」との懸念が示された。CB-4タスク3・4の観点で適切な方針はどれか。',
+        choices: [
+          '事業や業務への悪影響があっても、常に最も厳格なセキュリティ対策を一律に適用し、リスク受容という考え方は採らない。',
+          '守るべきものを守ることと価値提供の両軸を踏まえ、状況によっては情報セキュリティリスクを受容することも含めて適切なセキュリティバランスを取り、技術的対策は可能な限りソフトウェア等の技術的仕組みで制御・管理する。',
+          'セキュリティ状況の把握や管理はソフトウェアによる自動化を避け、すべて人の手による目視確認と手入力で運用する。',
+          'セキュリティインシデント対応の手順や連絡先は、実際にインシデントが発生してから状況に合わせて検討する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第4章 CB-4 タスク3・4 p.115-116',
+        exp: '必要以上に厳格なセキュリティ対策は事業・業務を逼迫し価値提供能力を低下させるため、状況によってはリスクを受容する考え方も取り、守るべきものを守ることと価値提供の両軸でバランスを取る（p.115）。また技術的対策や状況把握は、作業ミスや稼働逼迫を避けるため可能な限り技術的仕組み・ソフトウェアで自動制御・取得することが望ましい（p.116）。',
+        choiceExps: [
+          '誤り。必要以上に厳格な対策は価値提供機会の逸失につながるため、リスク受容も含め事業影響を考慮した適切なバランスが重要である（第4部第4章 p.115）。',
+          '正解。タスク3のセキュリティバランスとタスク4の技術的制御の双方に合致する（第4部第4章 p.115-116）。',
+          '誤り。人の手による運用対処・管理では作業ミスや漏れ、稼働逼迫を招く可能性があるため、可能な限り技術的仕組みやソフトウェアによる自動取得が望ましい（第4部第4章 p.116）。',
+          '誤り。万が一インシデントが発現した場合に迅速に対応できるよう、事前に手順・連絡先・連絡方法を検討し文書化や教育・訓練を実施する（第4部第4章 p.116）。'
+        ]
+      },
+      {
+        id: 55, part: 'CB', type: '基本問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: 'セキュリティ計画の継続的改善（CB-4 タスク6）',
+        text: 'セキュリティ（CB-4）のタスク6「セキュリティ計画の継続的改善」において、改善が必要と判断した場合のフィードバック先と、組織全体として改善を行う必要がある課題のフィードバック先の正しい組合せはどれか。',
+        choices: [
+          '改善が必要と判断した場合：タスク1「脅威・脆弱性の収集・把握」 ／ 組織全体の課題：デジタル経営戦略プロセス（P2）',
+          '改善が必要と判断した場合：タスク3「セキュリティレベル・指標の策定」 ／ 組織全体の課題：デジタル経営成熟度レベルの向上アクティビティ（P1-2）',
+          '改善が必要と判断した場合：タスク4「セキュリティ対策の実装・体制作り」 ／ 組織全体の課題：提供価値検証プロセス（P6）',
+          '改善が必要と判断した場合：タスク5「セキュリティ状況の把握・管理」 ／ 組織全体の課題：変革認識アクティビティ（P1-1）'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第4章 CB-4 タスク6 p.117',
+        exp: 'タスク6では、「改善が必要と判断した場合には、タスク3（セキュリティレベル・指標の策定）へのフィードバックを行う。組織全体として改善を行う必要がある課題については、デジタル経営成熟度レベルの向上アクティビティ（P1-2）にフィードバックすることにより、組織全体としての変革・成長を支援する」と明記されている。',
+        choiceExps: [
+          '誤り。タスク1およびP2ではなく、タスク3とP1-2である（第4部第4章 p.117）。',
+          '正解。タスク3およびP1-2へのフィードバックが明記されている（第4部第4章 p.117）。',
+          '誤り。タスク4およびP6ではない（第4部第4章 p.117）。',
+          '誤り。タスク5およびP1-1ではない（第4部第4章 p.117）。'
+        ]
+      },
+      {
+        id: 56, part: 'CB', type: '応用問題',
+        chapter: '「デジタル経営共通基盤（CB）」からの問題',
+        topic: '組織学習（CB-5 タスク1・2）',
+        text: '製造業A社では熟練作業員が持つ機械操作のノウハウ（暗黙知）を組織全体で共有可能な形式知へと変換し、全社的な組織学習を進めたいと考えている。CB-5の記述に基づく施策として最も適切なものはどれか。',
+        choices: [
+          '組織学習は現場任せの小規模活動にとどめ、経営者は動機付けや環境整備には関与しない。',
+          '熟練者の知識や経験を文書化するドキュメンテーションに加え、機械操作等の現場作業に関する暗黙知の形式知化には動画の撮影等を活用し、経営者主導で機能横断的な組織学習推進チームを形成して推進する。',
+          '形式知に変換されたノウハウは標準化せず、個々の担当者の判断だけで毎回異なる手順で業務を行う。',
+          '組織学習は短期間で成熟するため、現在の環境整備は後回しにして成熟度目標達成後に着手する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 第4部第5章 CB-5 タスク1・2 表4.5.1 p.118-121',
+        exp: 'CB-5タスク1では経営者が主導して環境整備を行い、機能横断的な組織学習推進チームを形成する。タスク2表4.5.1のドキュメンテーションでは「機械の操作等の現場における作業に関する暗黙知の形式知化には、動画の撮影等も有効な手段である」と明記されている。',
+        choiceExps: [
+          '誤り。組織学習は全社的な広範囲な活動であるため、経営者が主導する必要がある（第4部第5章 p.118）。',
+          '正解。経営者主導・機能横断チーム形成および現場作業の動画撮影活用（表4.5.1）に合致する（第4部第5章 p.118-120）。',
+          '誤り。形式知のうち仕組み化し標準化できる部分を特定し、業務オペレーションの標準化を推進する（第4部第5章 p.121）。',
+          '誤り。組織学習は企業の文化・風土を変える中長期の取り組みであり、成熟に時間がかかるがゆえに今すぐにでも取り組みを始める必要がある（第4部第5章 p.118）。'
+        ]
+      },
+
+      // ==================== 参考資料・用語解説 (57-60) ====================
+      {
+        id: 57, part: 'REF', type: '基本問題',
+        chapter: '「参考資料（ITコーディネータ倫理規定）」からの問題',
+        topic: 'ITコーディネータ倫理規定',
+        text: '特定非営利活動法人ITコーディネータ協会「ITコーディネータ倫理規定」に定められている内容として適切なものはどれか。',
+        choices: [
+          '第5条（調達の公明性）により、調達を行う際に顧客から要請があっても判断根拠の明示は守秘義務違反となるため拒否しなければならない。',
+          '第6条（ITコーディネータ制度普及の努力）による業務成果の情報開示は、第8条（守秘義務）に優先して行う必要がある。',
+          '第8条（守秘義務）により、業務プロセスおよびその成果を研究または教育上の目的で発表するときは、予めその顧客の承諾を得なければならない。',
+          '第10条（懲戒）における業務停止の期間は、最大で5年以内と定められている。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 参考資料 ITコーディネータ倫理規定 p.130-132',
+        exp: '倫理規定第8条（守秘義務）第2項では、「ITコーディネータは、業務プロセスおよびその成果を研究または教育上の目的で発表するときは、予めその顧客の承諾を得なければならない」と定められている。',
+        choiceExps: [
+          '誤り。第5条（調達の公明性）では、顧客からの要請があった場合には自らの判断根拠を明示し了解を得なければならないとされている（p.131）。',
+          '誤り。第6条では「但し、第8条（守秘義務）を遵守するものとする」と明記されている（p.131）。',
+          '正解。第8条第2項の規定そのものである（p.131）。',
+          '誤り。第10条（懲戒）では「二年以内の期間を定めてITコーディネータの名称を使用した業務の停止」と定められている（p.132）。'
+        ]
+      },
+      {
+        id: 58, part: 'REF', type: '基本問題',
+        chapter: '「参考資料（ITコーディネータ行動規範）」からの問題',
+        topic: 'ITコーディネータ行動規範（7つの視点）',
+        text: '「ITコーディネータ行動規範」の7つの視点のうち、「様々な経験を通して得たノウハウを経験知として蓄積し、それらを共有・学習することにより実践力を高め、ステークホルダーの意識を尊重し、価値を共有し、目標を達成する」とされている視点はどれか。',
+        choices: [
+          '【社会視点】',
+          '【成熟度視点】',
+          '【客観視点】',
+          '【実現視点】'
+        ],
+        answer: 4,
+        ref: 'PGL Ver.4.0 参考資料 ITコーディネータ行動規範 p.133-134',
+        exp: '行動規範（7）【実現視点】は「ITコーディネータは、知識だけでなく実践から得られた知を活用し目標を達成する」として、経験知の蓄積・共有・学習により実践力を高めることを示している。',
+        choiceExps: [
+          '誤り。【社会視点】は環境変化に対応し企業のあるべき姿を明確にして社会価値を創造する視点である（p.133）。',
+          '誤り。【成熟度視点】は企業経営の成熟度レベルに応じて対応し継続的な改善・改革を行う視点である（p.133）。',
+          '誤り。【客観視点】は価値前提に基づいた客観的な判断基準を持ち社内外の利害調整や導入判断を行う視点である（p.134）。',
+          '正解。【実現視点】の説明そのものである（p.134）。'
+        ]
+      },
+      {
+        id: 59, part: 'REF', type: '基本問題',
+        chapter: '「用語解説」からの問題',
+        topic: 'DXに至る過程・RFPとRFI・TDD',
+        text: 'PGL Ver.4.0の「用語解説」に記載されている用語の説明として適切なものはどれか。',
+        choices: [
+          'デジタイゼーション（Digitization）とはビジネスプロセスをデジタル技術で変革する段階であり、デジタライゼーション（Digitalization）とは紙の文書をスキャンしてデジタルファイルに変換する段階を指す。',
+          'RFI（Request For Information）は、RFP（Request For Proposal）を発行した後に契約金額を最終確定するために発行する文書である。',
+          'テスト駆動開発（TDD）とは、従来のような設計→実装→テストとは逆のアプローチで、テストケースを先に書き、そのテストをパスするコードを後から追加してテスト→実装→リファクタリングを繰り返す手法である。',
+          'パレート図とは、プロジェクトにおける主要なイベントや活動を時系列に沿って並べた視覚的な表現のことである。'
+        ],
+        answer: 3,
+        ref: 'PGL Ver.4.0 用語解説 p.139, 145-147',
+        exp: '用語解説（p.147）において、テスト駆動開発（TDD）は「従来のような設計→実装→テストとは逆のアプローチで、テスト→実装→リファクタリングを何回も繰り返してプロダクトを成長させていく。不完全でもいいのでテストケースを先に書き、そのテストをパスするコードを後から追加していき完成させていく」と説明されている。',
+        choiceExps: [
+          '誤り。説明が逆である。①デジタイゼーションが物理データをデジタル形式に変換する段階、②デジタライゼーションがビジネスプロセスをデジタル技術で改善・変革する段階である（p.146）。',
+          '誤り。RFIはRFPを発行する「前に」、事前の情報収集を行うことを目的として発行される文書である（p.139）。',
+          '正解。テスト駆動開発（TDD）の用語解説に合致する（p.147）。',
+          '誤り。イベントや活動を時系列に並べるのは「タイムライン」の説明であり、パレート図は問題の原因と影響度を可視化するバーチャートである（p.145, 147）。'
+        ]
+      },
+      {
+        id: 60, part: 'REF', type: '応用問題',
+        chapter: '「参考資料（倫理規定・行動規範）」からの問題',
+        topic: 'ITコーディネータの実践上の倫理・規範判断',
+        text: 'ITコーディネータのD氏は、顧客であるA社のシステム調達支援において複数ベンダーの提案を評価し選定案を提示したところ、A社経営者から「なぜこのベンダーを選んだのか判断根拠を示してほしい」と要請された。またプロジェクト完了後、D氏は今回の成功事例をITコーディネータ向け研修で発表したいと考えている。倫理規定に基づくD氏の適切な行動はどれか。',
+        choices: [
+          '判断根拠の明示はD氏のノウハウ保護のため拒否し、研修での発表は制度普及の努力義務に基づきA社の承諾なしで実施する。',
+          '調達に関する自らの判断根拠を明示してA社の了解を得るとともに、業務プロセスおよびその成果を教育上の目的で発表する際は、予めA社の承諾を得る。',
+          '判断根拠は明示するが、教育目的の発表であれば第8条（守秘義務）の例外となるためA社への事前連絡は不要である。',
+          'A社に無断で他社の提案書のアイディアをそのまま転用して次の顧客に提案する。'
+        ],
+        answer: 2,
+        ref: 'PGL Ver.4.0 参考資料 ITコーディネータ倫理規定 第3・5・8条 p.131',
+        exp: '倫理規定第5条（調達の公明性）により顧客から要請があった場合は自らの判断根拠を明示し了解を得る義務があり、第8条（守秘義務）第2項により研究・教育目的の発表には予め顧客の承諾を得る必要がある。',
+        choiceExps: [
+          '誤り。第5条・第8条の両方に違反する（p.131）。',
+          '正解。第5条（調達の公明性）および第8条第2項（守秘義務）の規定に完全に合致する（p.131）。',
+          '誤り。教育上の目的で発表する場合こそ、予め顧客の承諾を得なければならない（第8条第2項 p.131）。',
+          '誤り。第3条（知的財産権の保護）および第8条（守秘義務）に違反する（p.131）。'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 状態管理 & ローカルストレージ永続化
+    // =========================================================================
+    const STORAGE_KEY = 'itc_pgl4_dojo_v1';
+    const THEME_KEY = 'itc_pgl4_theme';
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(key) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function loadStore() {
+      try {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            stats: parsed.stats || {},     // { [qId]: { attempts, correct, lastCorrect, lastAt } }
+            flags: parsed.flags || {}      // { [qId]: true }
+          };
+        }
+      } catch (e) {}
+      return { stats: {}, flags: {} };
+    }
+
+    let store = loadStore();
+
+    function saveStore() {
+      try {
+        safeSetStorage(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    // 演習セッション状態
+    const filterState = {
+      parts: new Set(PARTS.map(p => p.id)),
+      type: 'all',      // 'all' | '基本問題' | '応用問題'
+      status: 'all',    // 'all' | 'unanswered' | 'wrong' | 'flagged'
+      order: 'shuffle'  // 'shuffle' | 'seq'
+    };
+
+    const session = {
+      queue: [],          // array of question IDs
+      index: 0,
+      results: {},        // { [index]: { chosen, correct } }
+      strikes: {}         // { [qId]: Set<number> }
+    };
+
+    // 模擬試験状態
+    const exam = {
+      active: false,
+      questions: [],
+      answers: {},        // { [idx]: chosen(1..4) }
+      flags: {},          // { [idx]: true }
+      index: 0,
+      remainSec: 0,
+      timerId: null,
+      onlyWrongReview: false
+    };
+
+    // =========================================================================
+    // ユーティリティ
+    // =========================================================================
+    function getQ(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function getPartLabel(partId) {
+      const p = PARTS.find(x => x.id === partId);
+      return p ? p.short : partId;
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // ダークモード
+    // =========================================================================
+    function initTheme() {
+      const saved = safeGetStorage(THEME_KEY);
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      safeSetStorage(THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeIcon();
+    });
+
+    // =========================================================================
+    // タブ切り替え（PC上部 & モバイル下部同期）
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      if (tabName === 'stats') renderStatsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // フィルタパネル構築 & ロジック（案A 過去問道場スタイル）
+    // =========================================================================
+    function buildFilterUI() {
+      const wrap = document.getElementById('part-checkboxes');
+      wrap.innerHTML = PARTS.map(p => {
+        const cnt = QUESTIONS.filter(q => q.part === p.id).length;
+        return `
+          <label class="check-chip">
+            <input type="checkbox" class="part-chk" value="${p.id}" checked />
+            <span style="flex:1;min-width:0;">${p.label}</span>
+            <span style="font-size:11.5px;color:var(--text-muted);font-family:monospace;">${cnt}問</span>
+          </label>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.part-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          if (chk.checked) filterState.parts.add(chk.value);
+          else filterState.parts.delete(chk.value);
+          updateFilterPreview();
+        });
+      });
+
+      document.getElementById('btn-part-all').addEventListener('click', () => {
+        PARTS.forEach(p => filterState.parts.add(p.id));
+        wrap.querySelectorAll('.part-chk').forEach(c => c.checked = true);
+        updateFilterPreview();
+      });
+
+      document.getElementById('btn-part-none').addEventListener('click', () => {
+        filterState.parts.clear();
+        wrap.querySelectorAll('.part-chk').forEach(c => c.checked = false);
+        updateFilterPreview();
+      });
+
+      function bindSeg(groupId, key) {
+        const g = document.getElementById(groupId);
+        g.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterState[key] = btn.dataset.val;
+            g.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+            updateFilterPreview();
+          });
+        });
+      }
+
+      bindSeg('type-group', 'type');
+      bindSeg('status-group', 'status');
+      bindSeg('order-group', 'order');
+
+      document.getElementById('filter-toggle-btn').addEventListener('click', () => {
+        const body = document.getElementById('filter-body');
+        const open = body.classList.toggle('open');
+        document.getElementById('filter-caret').textContent = open ? '閉じる ▴' : '条件を変更 ▾';
+      });
+
+      document.getElementById('btn-apply-filter').addEventListener('click', () => {
+        startDojoSession();
+        document.getElementById('filter-body').classList.remove('open');
+        document.getElementById('filter-caret').textContent = '条件を変更 ▾';
+        showToast(`${session.queue.length}問の演習を開始しました`);
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        resetAllFiltersAndStart();
+      });
+    }
+
+    function getFilteredQuestionIds() {
+      return QUESTIONS.filter(q => {
+        if (!filterState.parts.has(q.part)) return false;
+        if (filterState.type !== 'all' && q.type !== filterState.type) return false;
+        const st = store.stats[q.id];
+        if (filterState.status === 'unanswered' && st && st.attempts > 0) return false;
+        if (filterState.status === 'wrong' && (!st || st.lastCorrect !== false)) return false;
+        if (filterState.status === 'flagged' && !store.flags[q.id]) return false;
+        return true;
+      }).map(q => q.id);
+    }
+
+    function updateFilterPreview() {
+      const ids = getFilteredQuestionIds();
+      document.getElementById('filter-match-count').textContent = `該当：${ids.length}問`;
+
+      const partText = filterState.parts.size === PARTS.length
+        ? '全範囲'
+        : filterState.parts.size === 0
+          ? '分野未選択'
+          : PARTS.filter(p => filterState.parts.has(p.id)).map(p => p.short).join('・');
+      const typeText = filterState.type === 'all' ? '基本＋応用' : filterState.type;
+      const statusMap = { all: '', unanswered: '・未出題', wrong: '・誤答', flagged: '・ふせん' };
+      const orderText = filterState.order === 'shuffle' ? 'シャッフル' : '番号順';
+      document.getElementById('filter-summary-text').textContent =
+        `${partText}・${typeText}${statusMap[filterState.status]}・${orderText}（${ids.length}問）`;
+    }
+
+    function resetAllFiltersAndStart() {
+      PARTS.forEach(p => filterState.parts.add(p.id));
+      document.querySelectorAll('.part-chk').forEach(c => c.checked = true);
+      filterState.type = 'all';
+      filterState.status = 'all';
+      filterState.order = 'shuffle';
+      ['type-group', 'status-group', 'order-group'].forEach(gid => {
+        const g = document.getElementById(gid);
+        g.querySelectorAll('.seg-btn').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+      });
+      startDojoSession();
+    }
+
+    window.quickLaunchFilter = function(statusVal) {
+      PARTS.forEach(p => filterState.parts.add(p.id));
+      document.querySelectorAll('.part-chk').forEach(c => c.checked = true);
+      filterState.type = 'all';
+      filterState.status = statusVal;
+      document.querySelectorAll('#type-group .seg-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.querySelectorAll('#status-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === statusVal));
+      startDojoSession();
+      switchTab('dojo');
+    };
+
+    // =========================================================================
+    // 演習セッション描画（案A）
+    // =========================================================================
+    function startDojoSession() {
+      const ids = getFilteredQuestionIds();
+      session.queue = filterState.order === 'shuffle' ? shuffleArray(ids) : ids;
+      session.index = 0;
+      session.results = {};
+      session.strikes = {};
+      updateFilterPreview();
+      renderDojo();
+    }
+
+    function renderDojo() {
+      const emptyEl = document.getElementById('dojo-empty');
+      const activeEl = document.getElementById('dojo-active');
+
+      if (session.queue.length === 0) {
+        emptyEl.style.display = 'block';
+        activeEl.style.display = 'none';
+        renderSidebar();
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      activeEl.style.display = 'block';
+
+      const qId = session.queue[session.index];
+      const q = getQ(qId);
+      const res = session.results[session.index];
+      const isFlagged = !!store.flags[q.id];
+      const strikes = session.strikes[q.id] || new Set();
+
+      // Header Meta
+      const typeBadge = document.getElementById('q-type-badge');
+      typeBadge.textContent = q.type;
+      typeBadge.className = q.type === '応用問題' ? 'badge badge-warn' : 'badge badge-primary';
+
+      document.getElementById('q-part-badge').textContent = getPartLabel(q.part);
+      document.getElementById('q-theme-text').textContent = q.topic;
+
+      const flagBtn = document.getElementById('dojo-flag-btn');
+      flagBtn.classList.toggle('flagged', isFlagged);
+      flagBtn.textContent = isFlagged ? '🏷️ ふせん済' : '🏷️ ふせん';
+
+      // Question Body
+      document.getElementById('q-num-label').textContent =
+        `〔問-${q.id}〕 (${session.index + 1} / ${session.queue.length}問目) — ${q.chapter}`;
+      document.getElementById('q-body-text').textContent = q.text;
+
+      const subEl = document.getElementById('q-subitems');
+      if (q.subitems && q.subitems.length) {
+        subEl.style.display = 'block';
+        subEl.innerHTML = q.subitems.map(s => `<div>${escapeHtml(s)}</div>`).join('');
+      } else {
+        subEl.style.display = 'none';
+        subEl.innerHTML = '';
+      }
+
+      // Past stat for this question
+      const pst = store.stats[q.id];
+      document.getElementById('q-past-stat').textContent = pst && pst.attempts > 0
+        ? `過去成績: ${pst.correct}/${pst.attempts}回正解`
+        : '初挑戦';
+
+      // Choices
+      const choicesEl = document.getElementById('dojo-choices');
+      choicesEl.innerHTML = q.choices.map((cText, i) => {
+        const idx = i + 1;
+        let cls = 'choice-btn';
+        if (strikes.has(idx) && !res) cls += ' struck';
+        if (res) {
+          if (idx === q.answer) cls += ' is-correct';
+          else if (idx === res.chosen && res.chosen !== q.answer) cls += ' is-wrong';
+        }
+        return `
+          <div class="choice-row">
+            <button type="button" class="${cls}" data-choice="${idx}" ${res ? 'disabled' : ''}>
+              <span class="choice-num">解答${idx}</span>
+              <span class="choice-text">${escapeHtml(cText)}</span>
+            </button>
+            ${!res ? `<button type="button" class="strike-btn ${strikes.has(idx) ? 'active' : ''}" data-strike="${idx}" title="消去法で打ち消し">×</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      choicesEl.querySelectorAll('[data-choice]').forEach(btn => {
+        btn.addEventListener('click', () => answerDojo(Number(btn.dataset.choice)));
+      });
+
+      choicesEl.querySelectorAll('[data-strike]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.strike);
+          if (!session.strikes[q.id]) session.strikes[q.id] = new Set();
+          if (session.strikes[q.id].has(idx)) session.strikes[q.id].delete(idx);
+          else session.strikes[q.id].add(idx);
+          renderDojo();
+        });
+      });
+
+      // Explanation
+      const expBox = document.getElementById('dojo-exp');
+      if (res) {
+        expBox.classList.add('show');
+        const verdictEl = document.getElementById('dojo-verdict');
+        if (res.correct) {
+          verdictEl.className = 'verdict ok';
+          verdictEl.textContent = `⭕ 正解！（解答${q.answer}）`;
+        } else {
+          verdictEl.className = 'verdict ng';
+          verdictEl.textContent = `❌ 不正解（あなた：解答${res.chosen} ／ 正解：解答${q.answer}）`;
+        }
+        document.getElementById('dojo-ref').textContent = `参照: ${q.ref}`;
+        document.getElementById('dojo-exp-main').textContent = q.exp;
+        document.getElementById('dojo-exp-choices').innerHTML = q.choiceExps.map((ce, i) => {
+          const idx = i + 1;
+          const isAns = idx === q.answer;
+          return `<div class="exp-choice-item ${isAns ? 'is-ans' : ''}"><strong>解答${idx}：</strong>${escapeHtml(ce)}</div>`;
+        }).join('');
+      } else {
+        expBox.classList.remove('show');
+      }
+
+      // Navigation buttons
+      document.getElementById('btn-prev').disabled = session.index === 0;
+      document.getElementById('btn-next').textContent =
+        session.index === session.queue.length - 1 ? '最初から繰り返す ↻' : '次の問題へ →';
+
+      renderSidebar();
+    }
+
+    function answerDojo(chosenIdx) {
+      const qId = session.queue[session.index];
+      const q = getQ(qId);
+      const isCorrect = chosenIdx === q.answer;
+
+      session.results[session.index] = { chosen: chosenIdx, correct: isCorrect };
+
+      // Record persistent stats
+      if (!store.stats[q.id]) {
+        store.stats[q.id] = { attempts: 0, correct: 0, lastCorrect: null, lastAt: 0 };
+      }
+      store.stats[q.id].attempts += 1;
+      if (isCorrect) store.stats[q.id].correct += 1;
+      store.stats[q.id].lastCorrect = isCorrect;
+      store.stats[q.id].lastAt = Date.now();
+      saveStore();
+
+      renderDojo();
+    }
+
+    function renderSidebar() {
+      const total = session.queue.length;
+      const entries = Object.values(session.results);
+      const answered = entries.length;
+      const correct = entries.filter(r => r.correct).length;
+      const rate = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      // Desktop sidebar
+      document.getElementById('side-pos').textContent = total > 0 ? `${session.index + 1} / ${total}` : '0 / 0';
+      document.getElementById('side-correct').textContent = correct;
+      document.getElementById('side-answered').textContent = answered;
+      const rateEl = document.getElementById('side-rate');
+      rateEl.textContent = `${rate}%`;
+      rateEl.className = answered === 0 ? 'badge badge-neutral' : rate >= 70 ? 'badge badge-success' : 'badge badge-warn';
+      document.getElementById('side-bar').style.width = `${rate}%`;
+
+      // Mobile strip
+      document.getElementById('mob-progress').textContent = total > 0 ? `${session.index + 1} / ${total}` : '0 / 0';
+      document.getElementById('mob-score').textContent = `${correct}/${answered}`;
+      const mobRate = document.getElementById('mob-rate');
+      mobRate.textContent = `${rate}%`;
+      mobRate.className = answered === 0 ? 'badge badge-neutral' : rate >= 70 ? 'badge badge-success' : 'badge badge-warn';
+
+      // History map (show window of up to 25 around current, or all if <= 30)
+      const mapEl = document.getElementById('history-map');
+      const maxCells = 30;
+      let start = 0;
+      if (total > maxCells) {
+        start = Math.max(0, Math.min(total - maxCells, session.index - 10));
+      }
+      const end = Math.min(total, start + maxCells);
+      let html = '';
+      for (let i = start; i < end; i++) {
+        const r = session.results[i];
+        const qId = session.queue[i];
+        let cls = 'hist-cell';
+        let mark = '';
+        if (i === session.index) cls += ' current';
+        if (r) {
+          cls += r.correct ? ' ok' : ' ng';
+          mark = r.correct ? '○' : '×';
+        } else if (store.flags[qId]) {
+          mark = '🏷';
+        }
+        html += `<button type="button" class="${cls}" data-jump-idx="${i}">${i + 1}${mark}</button>`;
+      }
+      mapEl.innerHTML = html || '<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);">出題なし</div>';
+      mapEl.querySelectorAll('[data-jump-idx]').forEach(b => {
+        b.addEventListener('click', () => {
+          session.index = Number(b.dataset.jumpIdx);
+          renderDojo();
+        });
+      });
+
+      // Cumulative Part Accuracy Bars
+      renderPartBars('side-cat-bars');
+    }
+
+    function renderPartBars(containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = PARTS.map(p => {
+        const qs = QUESTIONS.filter(q => q.part === p.id);
+        let att = 0, cor = 0;
+        qs.forEach(q => {
+          const s = store.stats[q.id];
+          if (s) { att += s.attempts; cor += s.correct; }
+        });
+        const rate = att > 0 ? Math.round((cor / att) * 100) : 0;
+        const barColor = att === 0 ? 'var(--surface-muted)' : rate >= 70 ? 'var(--success)' : rate >= 50 ? 'var(--warn)' : 'var(--error)';
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-head">
+              <span style="font-weight:600;">${p.short}</span>
+              <span style="font-family:monospace;color:var(--text-sub);">${att > 0 ? `${rate}% (${cor}/${att})` : '未解答'}</span>
+            </div>
+            <div class="progress-track" style="height:6px;">
+              <div class="progress-fill" style="width:${rate}%;background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Dojo Buttons
+    document.getElementById('dojo-flag-btn').addEventListener('click', () => {
+      if (!session.queue.length) return;
+      const qId = session.queue[session.index];
+      if (store.flags[qId]) {
+        delete store.flags[qId];
+        showToast('ふせんを外しました');
+      } else {
+        store.flags[qId] = true;
+        showToast('要復習ふせんを付けました');
+      }
+      saveStore();
+      renderDojo();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (session.index > 0) {
+        session.index -= 1;
+        renderDojo();
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (!session.queue.length) return;
+      if (session.index < session.queue.length - 1) {
+        session.index += 1;
+      } else {
+        session.index = 0;
+        showToast('1周完了！先頭の問題に戻りました');
+      }
+      renderDojo();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-retry').addEventListener('click', () => {
+      delete session.results[session.index];
+      const qId = session.queue[session.index];
+      delete session.strikes[qId];
+      renderDojo();
+    });
+
+    // Keyboard shortcuts (PC comfort)
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('view-dojo').classList.contains('active')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (!session.queue.length) return;
+      const res = session.results[session.index];
+      if (!res && ['1', '2', '3', '4'].includes(e.key)) {
+        answerDojo(Number(e.key));
+      } else if (res && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+        document.getElementById('btn-next').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('btn-prev').click();
+      }
+    });
+
+    // =========================================================================
+    // 模擬試験モード（CBT形式）
+    // =========================================================================
+    window.startExam = function(count, minutes) {
+      let picked = [];
+      if (count === 25) {
+        // 例題25問と同じ構成：基本13問 + 応用12問
+        const basics = shuffleArray(QUESTIONS.filter(q => q.type === '基本問題')).slice(0, 13);
+        const apps = shuffleArray(QUESTIONS.filter(q => q.type === '応用問題')).slice(0, 12);
+        picked = [...basics, ...apps];
+      } else if (count >= QUESTIONS.length) {
+        picked = shuffleArray(QUESTIONS);
+      } else {
+        const basicCnt = Math.ceil(count * 0.55);
+        const appCnt = count - basicCnt;
+        const basics = shuffleArray(QUESTIONS.filter(q => q.type === '基本問題')).slice(0, basicCnt);
+        const apps = shuffleArray(QUESTIONS.filter(q => q.type === '応用問題')).slice(0, appCnt);
+        picked = [...basics, ...apps];
+      }
+
+      exam.active = true;
+      exam.questions = picked;
+      exam.answers = {};
+      exam.flags = {};
+      exam.index = 0;
+      exam.remainSec = minutes * 60;
+      exam.onlyWrongReview = false;
+
+      document.getElementById('exam-title-badge').textContent = `${picked.length}問模擬試験`;
+      document.getElementById('exam-setup').style.display = 'none';
+      document.getElementById('exam-result').style.display = 'none';
+      document.getElementById('exam-runner').style.display = 'block';
+
+      clearInterval(exam.timerId);
+      updateExamTimerUI();
+      exam.timerId = setInterval(() => {
+        exam.remainSec -= 1;
+        updateExamTimerUI();
+        if (exam.remainSec <= 0) {
+          finishExam(true);
+        }
+      }, 1000);
+
+      renderExamQuestion();
+    };
+
+    function updateExamTimerUI() {
+      const m = Math.max(0, Math.floor(exam.remainSec / 60));
+      const s = Math.max(0, exam.remainSec % 60);
+      document.getElementById('exam-timer').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderExamQuestion() {
+      const q = exam.questions[exam.index];
+      const total = exam.questions.length;
+      const chosen = exam.answers[exam.index];
+      const ansCount = Object.keys(exam.answers).length;
+
+      document.getElementById('exam-answered-count').textContent = `解答済 ${ansCount} / ${total}`;
+
+      // Number strip
+      const strip = document.getElementById('exam-q-strip');
+      strip.innerHTML = exam.questions.map((_, i) => {
+        let cls = 'exam-q-pill';
+        if (exam.answers[i]) cls += ' answered';
+        if (i === exam.index) cls += ' current';
+        const fl = exam.flags[i] ? '⚑' : '';
+        return `<button type="button" class="${cls}" data-eidx="${i}">${i + 1}${fl}</button>`;
+      }).join('');
+      strip.querySelectorAll('[data-eidx]').forEach(b => {
+        b.addEventListener('click', () => {
+          exam.index = Number(b.dataset.eidx);
+          renderExamQuestion();
+        });
+      });
+
+      const typeBadge = document.getElementById('eq-type-badge');
+      typeBadge.textContent = q.type;
+      typeBadge.className = q.type === '応用問題' ? 'badge badge-warn' : 'badge badge-primary';
+      document.getElementById('eq-part-badge').textContent = getPartLabel(q.part);
+      document.getElementById('eq-theme-text').textContent = q.topic;
+
+      const fBtn = document.getElementById('exam-flag-btn');
+      fBtn.classList.toggle('flagged', !!exam.flags[exam.index]);
+      fBtn.textContent = exam.flags[exam.index] ? '⚑ 見直し中' : '⚑ あとで見直す';
+
+      document.getElementById('eq-num-label').textContent = `第 ${exam.index + 1} 問 / 全${total}問`;
+      document.getElementById('eq-body-text').textContent = q.text;
+
+      const subEl = document.getElementById('eq-subitems');
+      if (q.subitems && q.subitems.length) {
+        subEl.style.display = 'block';
+        subEl.innerHTML = q.subitems.map(s => `<div>${escapeHtml(s)}</div>`).join('');
+      } else {
+        subEl.style.display = 'none';
+      }
+
+      const cWrap = document.getElementById('exam-choices');
+      cWrap.innerHTML = q.choices.map((c, i) => {
+        const idx = i + 1;
+        return `
+          <button type="button" class="choice-btn ${chosen === idx ? 'selected-exam' : ''}" data-echoice="${idx}">
+            <span class="choice-num">解答${idx}</span>
+            <span class="choice-text">${escapeHtml(c)}</span>
+          </button>
+        `;
+      }).join('');
+
+      cWrap.querySelectorAll('[data-echoice]').forEach(b => {
+        b.addEventListener('click', () => {
+          exam.answers[exam.index] = Number(b.dataset.echoice);
+          renderExamQuestion();
+        });
+      });
+
+      document.getElementById('btn-exam-prev').disabled = exam.index === 0;
+      document.getElementById('btn-exam-next').textContent =
+        exam.index === total - 1 ? '採点して終了 ✓' : '次の問題 →';
+    }
+
+    document.getElementById('exam-flag-btn').addEventListener('click', () => {
+      if (exam.flags[exam.index]) delete exam.flags[exam.index];
+      else exam.flags[exam.index] = true;
+      renderExamQuestion();
+    });
+
+    document.getElementById('btn-exam-prev').addEventListener('click', () => {
+      if (exam.index > 0) { exam.index -= 1; renderExamQuestion(); }
+    });
+
+    document.getElementById('btn-exam-next').addEventListener('click', () => {
+      if (exam.index < exam.questions.length - 1) {
+        exam.index += 1;
+        renderExamQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        finishExam(false);
+      }
+    });
+
+    document.getElementById('btn-finish-exam').addEventListener('click', () => finishExam(false));
+
+    function finishExam(autoTimeUp) {
+      if (!autoTimeUp) {
+        const unanswered = exam.questions.length - Object.keys(exam.answers).length;
+        if (unanswered > 0 && !confirm(`未解答が ${unanswered} 問あります。このまま採点して終了しますか？`)) {
+          return;
+        }
+      }
+      clearInterval(exam.timerId);
+      exam.active = false;
+
+      let totalCorrect = 0;
+      let basicTotal = 0, basicOk = 0, appTotal = 0, appOk = 0;
+
+      exam.questions.forEach((q, i) => {
+        const chosen = exam.answers[i] || null;
+        const ok = chosen === q.answer;
+        if (ok) totalCorrect += 1;
+        if (q.type === '基本問題') { basicTotal++; if (ok) basicOk++; }
+        else { appTotal++; if (ok) appOk++; }
+
+        if (chosen !== null) {
+          if (!store.stats[q.id]) store.stats[q.id] = { attempts: 0, correct: 0, lastCorrect: null, lastAt: 0 };
+          store.stats[q.id].attempts += 1;
+          if (ok) store.stats[q.id].correct += 1;
+          store.stats[q.id].lastCorrect = ok;
+          store.stats[q.id].lastAt = Date.now();
+        }
+      });
+      saveStore();
+
+      const total = exam.questions.length;
+      const rate = Math.round((totalCorrect / total) * 100);
+      const passed = rate >= 70;
+
+      const passBadge = document.getElementById('exam-pass-badge');
+      passBadge.textContent = passed ? '🎉 合格ライン達成（70%以上）' : '📚 もう少し！（目標70%以上）';
+      passBadge.className = passed ? 'badge badge-success' : 'badge badge-warn';
+
+      document.getElementById('exam-result-score').textContent = `${totalCorrect} / ${total} 問正解（${rate}%）`;
+      document.getElementById('exam-result-sub').textContent =
+        `基本問題：${basicOk}/${basicTotal}問　／　応用問題：${appOk}/${appTotal}問`;
+
+      document.getElementById('exam-runner').style.display = 'none';
+      document.getElementById('exam-result').style.display = 'block';
+      renderExamReviewList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderExamReviewList() {
+      const wrap = document.getElementById('exam-review-list');
+      const items = exam.questions.map((q, i) => {
+        const chosen = exam.answers[i] || null;
+        const ok = chosen === q.answer;
+        return { q, i, chosen, ok };
+      }).filter(item => !exam.onlyWrongReview || !item.ok);
+
+      if (items.length === 0) {
+        wrap.innerHTML = `<div class="card" style="padding:20px;text-align:center;font-weight:700;color:var(--success);">全問正解です！誤答はありません 🎉</div>`;
+        return;
+      }
+
+      wrap.innerHTML = items.map(({ q, i, chosen, ok }) => `
+        <div class="card" style="padding:15px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge ${ok ? 'badge-success' : 'badge-error'}">${ok ? '⭕ 正解' : '❌ 不正解'}</span>
+              <span class="badge badge-neutral">第${i + 1}問</span>
+              <span class="badge ${q.type === '応用問題' ? 'badge-warn' : 'badge-primary'}">${q.type}</span>
+              <span style="font-size:12.5px;font-weight:700;color:var(--text-sub);">${escapeHtml(q.topic)}</span>
+            </div>
+            <span class="badge badge-primary">${escapeHtml(q.ref)}</span>
+          </div>
+          <p style="margin:0 0 8px;font-size:14px;font-weight:600;white-space:pre-line;">${escapeHtml(q.text)}</p>
+          <div style="font-size:13px;margin-bottom:8px;">
+            あなた：<strong>${chosen ? `解答${chosen}` : '未解答'}</strong> ／ 正解：<strong style="color:var(--success);">解答${q.answer}（${escapeHtml(q.choices[q.answer - 1])}）</strong>
+          </div>
+          <div style="padding:10px 12px;border-radius:8px;background:var(--surface-sub);font-size:13px;line-height:1.7;">
+            ${escapeHtml(q.exp)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btn-exam-filter-wrong').addEventListener('click', (e) => {
+      exam.onlyWrongReview = !exam.onlyWrongReview;
+      e.target.textContent = exam.onlyWrongReview ? '全問を表示' : '誤答のみ表示';
+      renderExamReviewList();
+    });
+
+    document.getElementById('btn-exam-back').addEventListener('click', () => {
+      document.getElementById('exam-result').style.display = 'none';
+      document.getElementById('exam-setup').style.display = 'block';
+    });
+
+    // =========================================================================
+    // 成績・弱点分析ビュー
+    // =========================================================================
+    function renderStatsView() {
+      let totalAtt = 0, totalCor = 0, covered = 0;
+      QUESTIONS.forEach(q => {
+        const s = store.stats[q.id];
+        if (s && s.attempts > 0) {
+          totalAtt += s.attempts;
+          totalCor += s.correct;
+          covered += 1;
+        }
+      });
+
+      const rate = totalAtt > 0 ? Math.round((totalCor / totalAtt) * 100) : 0;
+      const coverRate = Math.round((covered / QUESTIONS.length) * 100);
+      const flagCount = Object.keys(store.flags).length;
+
+      document.getElementById('st-total').textContent = `${totalAtt}回`;
+      document.getElementById('st-rate').textContent = `${rate}%`;
+      document.getElementById('st-cover').textContent = `${coverRate}%`;
+      document.getElementById('st-flags').textContent = `${flagCount}問`;
+
+      renderPartBars('st-part-bars');
+
+      // Type bars
+      const typeEl = document.getElementById('st-type-bars');
+      typeEl.innerHTML = ['基本問題', '応用問題'].map(t => {
+        let a = 0, c = 0;
+        QUESTIONS.filter(q => q.type === t).forEach(q => {
+          const s = store.stats[q.id];
+          if (s) { a += s.attempts; c += s.correct; }
+        });
+        const r = a > 0 ? Math.round((c / a) * 100) : 0;
+        const col = a === 0 ? 'var(--surface-muted)' : r >= 70 ? 'var(--success)' : 'var(--warn)';
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-head">
+              <span style="font-weight:700;">${t}</span>
+              <span style="font-family:monospace;">${a > 0 ? `${r}% (${c}/${a})` : '未解答'}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${r}%;background:${col};"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      // Weakest questions
+      const weak = QUESTIONS
+        .map(q => {
+          const s = store.stats[q.id];
+          if (!s || s.attempts === 0) return null;
+          const wrongCnt = s.attempts - s.correct;
+          if (wrongCnt <= 0) return null;
+          return { q, wrongCnt, rate: Math.round((s.correct / s.attempts) * 100) };
+        })
+        .filter(Boolean)
+        .sort((a, b) => a.rate - b.rate || b.wrongCnt - a.wrongCnt)
+        .slice(0, 5);
+
+      const weakEl = document.getElementById('st-weak-list');
+      if (weak.length === 0) {
+        weakEl.innerHTML = `<div style="padding:12px;border-radius:8px;background:var(--surface-sub);color:var(--text-muted);">まだ誤答データがありません。演習を進めると苦手問題が自動抽出されます。</div>`;
+      } else {
+        weakEl.innerHTML = weak.map(w => `
+          <div style="padding:9px 11px;border-radius:8px;background:var(--surface-sub);border:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">問-${w.q.id}：${escapeHtml(w.q.topic)}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${getPartLabel(w.q.part)} ／ ${w.q.type}</div>
+            </div>
+            <span class="badge badge-error">正答率 ${w.rate}%</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // バックアップ・初期化
+    // =========================================================================
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `itc-dojo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('学習履歴JSONを書き出しました');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data && typeof data === 'object' && data.stats && data.flags) {
+            store = { stats: data.stats, flags: data.flags };
+            saveStore();
+            renderDojo();
+            showToast('学習履歴を読み込みました');
+          } else {
+            showToast('ファイル形式が正しくありません');
+          }
+        } catch {
+          showToast('JSONの読み込みに失敗しました');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-clear-data').addEventListener('click', () => {
+      if (!confirm('これまでの学習履歴とふせんをすべて初期化しますか？')) return;
+      store = { stats: {}, flags: {} };
+      saveStore();
+      startDojoSession();
+      showToast('学習履歴を初期化しました');
+    });
+
+    // =========================================================================
+    // 初期化
+    // =========================================================================
+    function bootApp() {
+      try { initTheme(); } catch (e) {}
+      try { buildFilterUI(); } catch (e) {}
+      try { startDojoSession(); } catch (e) {
+        const body = document.getElementById('q-body-text');
+        if (body) body.textContent = '初期化エラーが発生しました: ' + e.message;
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
